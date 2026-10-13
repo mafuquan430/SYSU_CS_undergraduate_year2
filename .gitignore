@@ -1,0 +1,130 @@
+# ============================================================
+# 大文件排除（>100MB，超过 GitHub 单文件 100MB 硬限制）
+# 这些文件本地保留，不上传到 GitHub。
+# 如需获取，请通过 README 中的联系方式索取。
+# ============================================================
+
+# 2.1 学期
+/2.1/离散数学.zip
+/2.1/计组.zip
+/2.1/计组/实验/计算机组成与设计（原书第5版）_硬件软件接口_(_etc.)_(Z-Library).pdf
+
+# 2.2 学期
+/2.2/代数结构/网课/近世代数PPT2.pdf
+
+# 其他大文件（>50MB）
+/2.2/毛概/《毛概》期末复习（2023）佳沄.pptx
+/2.2/SE/软件工程小组项目LifeMaster(1).pptx
+
+# 巨型训练集 / 数据目录（>GB 级，避免仓库臃肿，本地保留）
+/2.2/AI/LAB/HW/lab_final/weizhuihe/
+/2.2/AI/LAB/HW/lab_final/yizhuihe/
+
+# ============================================================
+# 大型模型权重 / 数据集（>50MB，避免仓库臃肿）
+# ============================================================
+*.pth
+*.onnx
+*.ckpt
+*.h5
+*.pt
+
+# ============================================================
+# 构建产物 / 缓存 / 临时文件
+# ============================================================
+# Visual Studio
+.vs/
+*.ipch
+*.pch
+*.db
+*.opendb
+*.suo
+*.sdf
+*.opensdf
+*.user
+*.ncb
+*.aps
+*.idb
+*.pdb
+*.ilk
+*.exp
+*.tlog
+*.lastbuildstate
+
+# 编译产物 / 二进制
+*.exe
+*.dll
+*.obj
+*.o
+*.a
+*.lib
+*.so
+*.dylib
+*.manifest
+*.dep
+*.intermediate.manifest
+*.res
+*.cache
+
+# 构建目录
+Debug/
+Release/
+x64/
+x86/
+bin/
+obj/
+build/
+.vscode/
+.idea/
+*.sln
+*.vcproj
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+_UpgradeReport_Files/
+Backup/
+
+# Vivado / ISE / FPGA 工程生成目录
+*.Xil/
+*.cache/
+*.runs/
+*.ip_user_files/
+*.sim/
+*.gen/
+*.hbs/
+*.hw/
+*.hw_export/
+**/*.srcs/*/ip/
+**/*.srcs/ip/
+*.vdi
+*.vds
+*.backup.vdi
+*.backup.vds
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+env/
+ENV/
+virtualenv/
+
+# LaTeX 辅助文件
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.synctex.gz
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
