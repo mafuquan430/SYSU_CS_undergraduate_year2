@@ -1,0 +1,1721 @@
+\documentclass[a4paper]{article}
+
+\usepackage[UTF8]{ctex}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+% \usepackage{listings-rust} % Commented out as package not available
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{color}
+\usepackage{indentfirst}        % 首段缩进
+\setlength{\parindent}{2em}     % 缩进2字符
+\usepackage{zhnumber}           % 中文编号
+\usepackage[dvipsnames]{xcolor}
+
+%\newcommand{\college}{中山大学计算机学院}
+\newcommand{\projname}{信号与系统实验| Lab2\&4}
+\newcommand{\reporttitle}{离散差分方程}
+\newcommand{\stuno}{23336188}
+\newcommand{\authorname}{欧阳易芃}
+\newcommand{\major}{计算机科学与技术}
+\newcommand{\adviser}{赖剑煌}
+\newcommand{\startdate}{2025年4月7日}
+\newcommand{\labenddate}{2025年4月7日}
+
+\pagestyle{fancy} % 使用 fancyhdr 风格
+\fancyhf{}      % 清空默认的页眉页脚
+
+% 设置页眉
+\fancyhead[L]{\kaishu \projname}      % 左侧页眉显示项目名称
+\fancyhead[C]{\kaishu \reporttitle}    % 中间页眉显示报告标题
+\fancyhead[R]{\kaishu \authorname} % 右侧页眉显示作者姓名
+
+% 设置页脚
+\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页} % 中间页脚显示页码
+
+% 去除页眉页脚与正文之间的分隔线
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% 设置文档背景颜色
+\definecolor{mybgcolor}{RGB}{0, 0, 0} % 定义背景颜色
+\definecolor{NavyBlue}{RGB}{0,0,128} % 添加颜色定义
+% \pagecolor{mybgcolor} % 设置背景颜色
+
+% Rust language definition for listings (not using external package)
+\lstdefinelanguage{Rust}{
+  keywords={fn, let, mut, struct, enum, impl, pub, use, mod, trait, where},
+  keywordstyle=\color{NavyBlue},
+  comment=[l]{//},
+  commentstyle=\color{gray},
+}
+\lstset{language=Python} % Default language set to Python
+
+\begin{document}
+
+% 封面
+\begin{titlepage}
+    \centering
+    
+
+    \includegraphics[width=10cm]{img/SYSULogo.png}
+
+    \vspace{1em}
+    %{\Large \college \par}
+    \vspace{1em}
+    {\Large \kaishu \projname \par}
+    \vspace{3em}
+
+    
+
+    
+    {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
+    \vspace*{\fill}
+
+    \begin{center}
+    {\Large
+    \makebox[5em][s]{学号}:\underline{\makebox[15em][c]{\kaishu \stuno}}\\[1em]
+    \makebox[5em][s]{姓名}:\underline{\makebox[15em][c]{\kaishu \authorname}}\\[1em]
+    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
+    \makebox[5em][s]{指导教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
+    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
+    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
+    }
+    \end{center}
+
+    \vspace*{\fill}
+\end{titlepage}
+
+% 目录
+\tableofcontents
+\newpage
+
+\section{实验一}
+\subsection{实验题目}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{img/question_lab1.png} % 使用img目录下的图片
+    \caption{实验题目}
+\end{figure}
+
+\subsection{实验思路}
+\subsubsection{理论分析}
+本实验通过编程实现信号的生成与表示，主要包括以下内容：
+\begin{itemize}
+    \item 生成并绘制不同形式的信号波形。
+    \item 生成并播放不同频率的声音信号，分析其特点。
+    \item 生成灰度图像，灰度值按正弦信号规律变化。
+\end{itemize}
+
+\subsubsection{编程思路}
+\begin{itemize}
+    \item 使用Python的NumPy库生成信号数据，Matplotlib库绘制信号波形。
+    \item 使用SoundDevice库播放声音信号。
+    \item 通过循环和正弦函数生成灰度图像。
+\end{itemize}
+
+\subsection{实验过程}
+\subsubsection{任务1：移位信号求解与绘制}
+根据题目要求，定义信号：
+\[
+f(t) = \left(1 + \frac{t}{3}\right) \cdot \left(u(t+3) - u(t-1)\right)
+\]
+其中，$u(t)$ 为单位阶跃函数。通过对 $f(t)$ 进行以下变换，得到新的信号：
+\begin{itemize}
+    \item $f(t+2)$：信号向左平移2个单位。
+    \item $f(t-2)$：信号向右平移2个单位。
+    \item $f(-t)$：信号关于纵轴对称。
+    \item $f(2t)$：信号在时间轴上压缩为原来的一半。
+    \item $-f(t)$：信号幅度取反。
+    \item $f(t)\sin(2\pi t)$：信号与正弦函数相乘。
+\end{itemize}
+
+在实现过程中，主要使用了以下库和函数：
+\begin{itemize}
+    \item \textbf{NumPy库}：
+    \begin{itemize}
+        \item \texttt{np.where(condition, x, y)}：根据条件生成数组，用于定义单位阶跃函数 $u(t)$。
+        \item \texttt{np.sin()}：计算正弦函数值。
+    \end{itemize}
+    \item \textbf{Matplotlib库}：
+    \begin{itemize}
+        \item \texttt{plt.plot()}：绘制曲线。
+        \item \texttt{plt.legend()}：添加图例，标注每条曲线的含义。
+    \end{itemize}
+\end{itemize}
+
+源代码分析：
+\begin{verbatim}
+# 定义单位阶跃函数
+def u(t):
+    return np.where(t >= 0, 1, 0)  # t>=0时为1，否则为0
+
+# 定义信号f(t)
+def f(t):
+    return (1 + t/3) * (u(t + 3) - u(t - 1))  # 线性项与窗口函数相乘
+
+# 定义变换后的信号
+def f_t_plus_2(t):
+    return f(t + 2)  # 向左平移2个单位
+
+def f_t_minus_2(t):
+    return f(t - 2)  # 向右平移2个单位
+
+def f_minus_t(t):
+    return f(-t)     # 时间反转（关于y轴对称）
+
+def f_2t(t):
+    return f(2 * t)  # 时间压缩为一半
+
+def negative_f(t):
+    return -f(t)     # 幅值取反
+
+def f_t_times_sin(omega, t):
+    return f(t) * np.sin(omega * t)  # 与正弦函数相乘
+\end{verbatim}
+
+具体实现见 \texttt{task1\_week1.py}。
+
+\subsubsection{任务2：信号波形绘制}
+根据实验要求，生成以下信号并绘制波形：
+\begin{itemize}
+    \item $f_1(t) = \sin(2\pi \cdot 440t)$
+    \item $f_2(t) = \exp(10t) \sin(2\pi \cdot 440t)$
+    \item $f_3(t) = \exp(-10t) \sin(2\pi \cdot 440t)$
+\end{itemize}
+
+在实现过程中，主要使用了以下库和函数：
+\begin{itemize}
+    \item \textbf{NumPy库}：用于科学计算的Python库，提供了大量的数学函数和数组操作功能。
+    \begin{itemize}
+        \item \texttt{np.linspace(start, stop, num)}：创建等间距数列，用于生成时间序列。
+        \item \texttt{np.sin()}：计算正弦函数值，用于生成正弦信号。
+        \item \texttt{np.exp()}：计算自然指数函数值，用于生成指数衰减/增长信号。
+    \end{itemize}
+    \item \textbf{Matplotlib库}：用于创建可视化图表的Python库。
+    \begin{itemize}
+        \item \texttt{plt.figure()}：创建图形窗口。
+        \item \texttt{plt.plot()}：绘制曲线，参数包括x坐标数组、y坐标数组和标签。
+        \item \texttt{plt.subplot()}：创建子图，便于在一个窗口中显示多个图形。
+        \item \texttt{plt.title()}、\texttt{plt.xlabel()}、\texttt{plt.ylabel()}：设置图表标题和轴标签。
+    \end{itemize}
+\end{itemize}
+
+源代码分析：
+\begin{verbatim}
+# 设置采样率
+sampling_rate = 8000
+
+# 定义时间范围，1秒内采样
+t = np.linspace(0, 1, sampling_rate, endpoint=False)
+
+# 定义信号
+f1 = np.sin(2 * np.pi * 440 * t)  # 纯正弦信号
+f2 = np.exp(10 * t) * np.sin(2 * np.pi * 440 * t)  # 指数增长调制
+f3 = np.exp(-10 * t) * np.sin(2 * np.pi * 440 * t)  # 指数衰减调制
+
+# 创建子图并绘制信号
+fig, axs = plt.subplots(2, 1, figsize=(10, 10))
+axs[0].plot(t, f1, label='f1(t) = sin(2π × 440t)')
+axs[0].plot(t, f3, label='f3(t) = exp(-10t) sin(2π × 440t)')
+# ...设置图表属性...
+\end{verbatim}
+
+具体实现见 \texttt{task2\_week1.py}。
+
+\subsubsection{任务3：声音信号生成与播放}
+生成6秒长的声音信号，频率依次为494Hz、440Hz、392Hz、440Hz、494Hz、494Hz，每种频率持续1秒。
+
+在本任务中，我们使用了：
+\begin{itemize}
+    \item \textbf{sounddevice库}：用于音频播放和录制的Python库。
+    \begin{itemize}
+        \item \texttt{sd.play(signal, sampling\_rate)}：播放音频信号，参数为信号数组和采样率。
+        \item \texttt{sd.wait()}：等待音频播放完成。
+        \item \texttt{sd.sleep()}：暂停指定的毫秒数。
+    \end{itemize}
+    \item \textbf{采样率(sampling\_rate)}：设置为8000Hz，表示每秒采样8000个点，足以满足人耳对声音频率的感知需求（奈奎斯特定理要求采样率至少为最高频率的2倍）。
+    \item \textbf{信号合成}：使用前述的NumPy函数生成正弦波，并通过指数函数调制振幅，使声音有渐变效果。
+\end{itemize}
+
+源代码分析：
+\begin{verbatim}
+# 设置采样率和时间范围
+sampling_rate = 8000
+t = np.linspace(0, 6, sampling_rate * 6, endpoint=False)
+
+# 定义频率序列
+Frequencies = [494, 440, 392, 440, 494, 494]
+
+# 生成信号的函数
+def generate_signal(F):
+    return np.exp(10 * t) * np.sin(2 * np.pi * F * t)
+
+# 播放信号的函数
+def play_signal(signal):
+    sd.play(signal, sampling_rate)
+    sd.wait()
+
+# 遍历频率序列，生成并播放每个频率的信号
+for i, F in enumerate(Frequencies):
+    signal = generate_signal(F)
+    plot_signal(signal, f'Signal with Frequency {F} Hz')
+    play_signal(signal)
+    if i < len(Frequencies) - 1:
+        sd.sleep(1000)  # 等待1秒
+\end{verbatim}
+
+具体实现见 \texttt{task3\_week1.py}。通过这种方法，我们能够合成不同音调的声音，并通过声卡播放出来。
+
+\subsubsection{任务4：灰度图像生成}
+生成200$\times$200像素的灰度图像，灰度值按以下规律变化：
+\begin{itemize}
+    \item 垂直方向按正弦信号规律变化。
+    \item 水平方向按正弦信号规律变化。
+    \item 水平和垂直方向同时按正弦信号规律变化。
+\end{itemize}
+
+本任务主要使用了以下技术：
+\begin{itemize}
+    \item \textbf{二维数组操作}：使用NumPy的\texttt{np.zeros((rows, cols))}创建指定大小的零矩阵作为图像初始数据。
+    \item \textbf{图像数据生成}：
+    \begin{itemize}
+        \item 通过循环遍历图像的每个像素位置。
+        \item 利用\texttt{np.sin()}函数根据像素坐标计算灰度值。
+        \item 使用\texttt{.astype(np.uint8)}将浮点数转换为0-255范围内的无符号8位整数，适合灰度图像表示。
+    \end{itemize}
+    \item \textbf{图像显示}：使用Matplotlib的\texttt{plt.imshow()}函数显示图像，参数\texttt{cmap='gray'}指定使用灰度色彩映射。
+\end{itemize}
+
+源代码分析：
+\begin{verbatim}
+# 设置图像大小
+rows, cols = 200, 200
+
+# 生成垂直方向按正弦信号规律变化的图像
+img_vertical = np.zeros((rows, cols))
+for i in range(rows):
+    # 根据行索引i计算灰度值，灰度值随行数正弦变化
+    img_vertical[i, :] = 255 - (255 * (1 + np.sin(np.pi * i / rows))).astype(np.uint8)
+
+# 生成水平方向按正弦信号规律变化的图像
+img_horizontal = np.zeros((rows, cols))
+for j in range(cols):
+    # 根据列索引j计算灰度值，灰度值随列数正弦变化
+    img_horizontal[:, j] = 255 - (255 * (1 + np.sin(np.pi * j / cols))).astype(np.uint8)
+
+# 生成水平和垂直方向都按正弦信号规律变化的图像
+img_both = np.zeros((rows, cols))
+for i in range(rows):
+    for j in range(cols):
+        # 灰度值同时受行索引i和列索引j的正弦变化影响
+        img_both[i, j] = 255 - (255 * (1 + np.sin(np.pi * i / rows) * np.sin(np.pi * j / cols))).astype(np.uint8)
+\end{verbatim}
+
+具体实现见 \texttt{task4\_week1.py}。通过这种方法，我们能够创建具有特定灰度变化模式的图像，直观地展示信号在二维空间的分布特性。
+
+\subsection{实验结果}
+\subsubsection{任务1：移位信号求解与绘制}
+绘制的信号波形如下图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/task1img.png} % 确保图片文件存在
+    \caption{移位信号波形}
+\end{figure}
+
+\subsubsection{任务2：信号波形绘制}
+绘制的信号波形如下图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/lab1_2_8000Hz_img.png} % 确保图片文件存在
+    \caption{信号波形}
+\end{figure}
+
+\subsubsection{任务3：声音信号生成与播放}
+生成的声音信号播放时，频率变化明显，能够区分各个音调。具体生成音频见sound文件夹。
+
+\subsubsection{任务4：灰度图像生成}
+生成的灰度图像如下图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/task4img.png} % 确保图片文件存在
+    \caption{灰度图像}
+\end{figure}
+
+\section{实验二}
+
+\subsection{实验目的}
+
+\begin{enumerate}
+    \item 理解并应用差分方程p[n] = p[n-1] + r * p[n-1] - X来描述贷款偿还过程
+    \item 研究不同贷款期限和利率条件下每月还款额的变化规律
+    \item 计算在特定条件下（15年期限，8\%年利率）的月供金额和总还款额
+\end{enumerate}
+
+\subsection{实验题目}
+
+考虑差分方程p[n] = p[n-1] + r * p[n-1] - X，其中：
+\begin{itemize}
+    \item $p[n]$是时间$n$的还贷本金
+    \item $r$是还贷周期的利率
+    \item $X$是周期贷款还款额
+\end{itemize}
+
+假定需要向银行贷款50万人民币，在$n=60,72,...,360$个月（即5年至30年，以1年为间隔），年利率分别为$5\%，6\%，...，30\%$，试编程绘制$X$对$n$的趋势图形，并计算在30年内总共付给银行的金额。题目分析如下：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/analysis.png}
+    \caption{题目分析}
+\end{figure}
+
+假定需要一笔与题目一相同的贷款额（50万元），若打算在15年内还清贷款，年利率为8\%，计算：
+
+1. 每月应该还贷多少？
+
+2. 总共付给银行的金额是多少？
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/analysis-2-2.png}
+\end{figure}
+
+\subsection{理论基础}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/theory.png}
+    \caption{理论基础}
+\end{figure}
+
+首先，我们建立了贷款偿还的数学模型。对于等额本息还款方式，每月还款额𝑋可以通过以下公式计算：
+
+X = P\_0 * r* (1+r)\^n / [(1+r)\^n - 1]
+
+其中：
+\begin{itemize}
+    \item P\_0：贷款本金（50万元）
+    \item r：月利率（年利率除以12）
+    \item n：还款总月数
+\end{itemize}
+
+\subsection{代码实现}
+
+\subsubsection{题目一}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/分析依赖库.png}
+    \caption{分析依赖库}
+\end{figure}
+
+我们编写了Python代码来实现上述计算：
+
+\begin{lstlisting}[   % 进行参数设置
+    language=Python, % 设置语言
+    basicstyle=\ttfamily, % 设置字体族
+    breaklines=true, % 自动换行
+    keywordstyle=\bfseries\color{NavyBlue}, % 设置关键字为粗体，颜色为 NavyBlue
+    morekeywords={}, % 设置更多的关键字，用逗号分隔
+    emph={}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置边框与代码的距离
+  ]
+  """
+  贷款利率分析-30年金额 | lab2-1.py
+  
+  作者：oyyp
+  时间：2025.3.26
+  学号：23336188
+  
+  任务：
+  考虑差分方程p[n] = p[n-1] + r * p[n-1] - X，其中𝑝[𝑛]是在
+  时间𝑛的还贷本金，𝑟是还贷周期的利率，𝑋是周期贷款还款额。
+  1、假定你想要买一幢房子，需要向银行贷款 50 万人民币，在𝑛 = 
+  60, 72, . . . , 360个月，年利率分别为 5％，6％，……, 30％，
+  试编程绘制𝑋对𝑛的趋势图形，并计算在 30 年内总共付给银行的金额
+  是多少？
+  """
+  
+  import numpy as np
+  import pandas as pd
+  import matplotlib.pyplot as plt
+  plt.rcParams['font.sans-serif'] = ['SimHei']  # 显示中文
+  import os
+  
+  print("当前工作目录:", os.getcwd())  # 验证路径
+  output_dir = "results"
+  os.makedirs(output_dir, exist_ok=True)
+  
+  # ! 基础函数
+  def calculate_loan(total_loan, annual_rate, n_months):
+      """
+      # 计算等额本息还款方案
+  
+      ## 参数
+      - total_loan: 贷款总额
+      - annual_rate: 年利率（百分比）
+      - n_months: 贷款月数
+      
+      ## 返回
+      - 月供, 总还款额
+      """
+      r = annual_rate / 100 / 12  # 月利率
+      factor = (1 + r) ** n_months
+      x = total_loan * r * factor / (factor - 1)
+      return x, x * n_months
+  
+  # ! 数据准备
+  loan_total = 500000  # 贷款总额50万
+  loan_terms = np.arange(60, 360 + 12, 12)  # 60,72,...,360个月（共26个）
+  interest_rates = np.arange(5, 31)    # 5%到30%增长的年利率
+  
+  # 创建结果矩阵
+  results = []
+  for n, rate in zip(loan_terms, interest_rates):
+      X, total = calculate_loan(loan_total, rate, n)
+      results.append({
+          '期限(月)': n,
+          '年利率(%)': rate,
+          '月供(元)': round(X, 2),
+          '总还款(万元)': round(total / 10000, 2)
+      })
+  df = pd.DataFrame(results)
+  
+  
+  # ! 可视化
+  # 创建画布
+  plt.figure(figsize=(10, 6)) # 设置画布大小，宽10高6，单位英寸
+  
+  # 绘制月供随期限变化的趋势（利率同步递增）
+  plt.figure(figsize=(10, 6))
+  plt.plot(df['期限(月)'], df['月供(元)'], 'b-', marker='o', markersize=4)
+  plt.title('月供随贷款期限及递增利率的变化趋势', fontsize=14)
+  plt.xlabel('贷款期限（月）', fontsize=12)
+  plt.ylabel('月供金额（元）', fontsize=12)
+  plt.xticks(np.arange(60, 361, 60), ['5年','10年','15年','20年','25年','30年'])
+  plt.grid(True, alpha=0.3)
+  plt.tight_layout()
+  
+  # 保存图表
+  output_dir = "results"
+  os.makedirs(output_dir, exist_ok=True)
+  plt.savefig(os.path.join(output_dir, 'loan_analysis_corrected.png'))
+  plt.show()
+  
+  
+  # ! 输出结果
+  # 输出30年期限总还款额
+  print("\n30年贷款总还款金额分析：")
+  print(df[df['期限(月)'] == 360][['年利率(%)', '总还款(万元)']]
+        .set_index('年利率(%)').T.to_markdown())
+\end{lstlisting}
+
+\subsubsection{题目二}
+
+\begin{lstlisting}[   % 进行参数设置
+    language=Python, % 设置语言
+    basicstyle=\ttfamily, % 设置字体族
+    breaklines=true, % 自动换行
+    keywordstyle=\bfseries\color{NavyBlue}, % 设置关键字为粗体，颜色为 NavyBlue
+    morekeywords={}, % 设置更多的关键字，用逗号分隔
+    emph={}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置边框与代码的距离
+  ]
+  """
+  贷款利率分析-15年计算 | lab2-2.py
+  
+  作者：oyyp
+  时间：2025.3.26
+  学号：23336188
+  
+  任务：
+  假定需要一笔与题目一相同的贷款额（50万元），若打算在15年内还清贷款，
+  年利率为8%，计算：
+  1. 每月应该还贷多少？
+  2. 总共付给银行的金额是多少？
+  """
+  
+  import numpy as np
+  import matplotlib.pyplot as plt
+  plt.rcParams['font.sans-serif'] = ['SimHei']  # 显示中文
+  import os
+  
+  print("当前工作目录:", os.getcwd())  # 验证路径
+  output_dir = "results"
+  os.makedirs(output_dir, exist_ok=True)
+  
+  # 基础函数
+  def calculate_loan(total_loan, annual_rate, n_months):
+      """
+      # 计算等额本息还款方案
+  
+      ## 参数
+      - total_loan: 贷款总额
+      - annual_rate: 年利率（百分比）
+      - n_months: 贷款月数
+      
+      ## 返回
+      - 月供, 总还款额
+      """
+      r = annual_rate / 100 / 12  # 月利率
+      factor = (1 + r) ** n_months
+      x = total_loan * r * factor / (factor - 1)
+      return x, x * n_months
+  
+  # 数据准备
+  loan_total = 500000  # 贷款总额50万
+  annual_rate = 8      # 年利率8%
+  n_months = 15 * 12   # 15年（180个月）
+  
+  # 计算结果
+  monthly_payment, total_payment = calculate_loan(loan_total, annual_rate, n_months)
+  
+  # 打印结果
+  print(f"\n15年期限，8%年利率下的贷款分析：")
+  print(f"贷款金额: {loan_total:.2f}元")
+  print(f"总还款额: {total_payment:.2f}元")monthly_payment:.2f}元")
+  print(f"总利息: {total_payment - loan_total:.2f}元")到：
+  
+  # 额外分析：绘制15年还款计划图表(t) + C \frac{du_c(t)}{dt}
+  months = np.arange(1, n_months + 1)\end{equation}
+  balance = np.zeros(n_months)
+  interest_paid = np.zeros(n_months)整理后得到：
+  principal_paid = np.zeros(n_months)
+  ac{d}{dt} \left( G u_c(t) + C \frac{du_c(t)}{dt} \right) + u_c(t)
+  # 计算每月的剩余贷款余额、已付利息和已还本金\end{equation}
+  remaining = loan_total
+  for i in range(n_months):
+      # 计算当月利息
+      month_interest = remaining * (annual_rate / 100 / 12)c(t)}{dt^2} + LG \frac{du_c(t)}{dt} + u_c(t) = u_s(t)
+      # 计算当月还款中的本金部分\end{equation}
+      month_principal = monthly_payment - month_interest
+      # 更新剩余贷款余额 $\omega_0$ 的定义，得到：
+      remaining -= month_principal
+      )}{dt^2} + 2\alpha \frac{du_c(t)}{dt} + \omega_0^2 u_c(t) = \omega_0^2 u_s(t)
+      # 存储数据\end{equation}
+      balance[i] = remaining if remaining > 0 else 0
+      interest_paid[i] = month_interest
+      principal_paid[i] = month_principal根据题目要求，分别计算不同参数组合下的微分方程。
+  
+  # 绘制15年还款计划图表
+  plt.figure(figsize=(12, 8))xt{H}$, $G=3\,\text{S}$, $C=1\,\text{F}$ 时：
+  
+  # 绘制贷款余额变化
+  plt.subplot(2, 1, 1) \frac{1}{\sqrt{0.5 \times 1}} = \sqrt{2} \approx 1.414
+  plt.plot(months, balance, 'b-', label='剩余贷款余额')\end{align}
+  plt.title('15年期贷款余额变化图 (年利率8%)')
+  plt.xlabel('月数')
+  plt.ylabel('剩余金额（元）')
+  plt.grid(True, alpha=0.3))}{dt^2} + 3 \frac{du_c(t)}{dt} + 2 u_c(t) = 2 u_s(t)
+  plt.legend()\end{equation}
+  
+  # 绘制每月还款构成
+  plt.subplot(2, 1, 2)xt{H}$, $G=0.6\,\text{S}$, $C=0.1\,\text{F}$ 时：
+  plt.bar(months, principal_paid, label='本金部分', color='green', alpha=0.7)
+  plt.bar(months, interest_paid, bottom=principal_paid, label='利息部分', color='red', alpha=0.7)
+  plt.title('每月还款构成 (总月供：{:.2f}元)'.format(monthly_payment)) \frac{1}{\sqrt{0.4 \times 0.1}} = 5
+  plt.xlabel('月数')\end{align}
+  plt.ylabel('金额（元）')
+  plt.grid(True, alpha=0.3)
+  plt.legend()
+  )}{dt^2} + 6 \frac{du_c(t)}{dt} + 25 u_c(t) = 25 u_s(t)
+  plt.tight_layout()\end{equation}
+  plt.savefig(os.path.join(output_dir, 'loan_15year_analysis.png'))
+  plt.show()
+\end{lstlisting}
+
+\subsection{实验结果}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/输出结果.png}
+    \caption{实验结果1}
+\end{figure}
+\begin{figure}[H]
+    \centering\subsection{时域响应分析}
+    \includegraphics[width=0.8\textwidth]{img/2-2结果.png}
+    \caption{实验结果2}
+\end{figure}要计算系统的时域响应，我们可以利用SciPy库中的信号处理工具。在SciPy中，可以使用线性时不变（LTI）系统模型直接计算单位冲激响应和单位阶跃响应，而不需要进行复杂的傅里叶反变换计算。
+
+\section{实验三：连续系统的响应}
+
+
+
+\subsection{问题描述}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{qu.jpg}
+    \caption{二阶电路系统}
+    \label{fig:circuit}
+\end{figure}
+
+如图\ref{fig:circuit}所示的二阶电路，输入为电压源 $u_s(t)$，输出为电容电压 $u_c(t)$。其中定义
+\begin{align}
+    &\text{阻尼系数}\alpha = \frac{G}{2C}, \\
+    &\text{无阻尼自然频率}\omega_0 = \frac{1}{\sqrt{LC}},\\
+    &\text{阻尼比}\zeta = \frac{\alpha}{\omega_0} 
+\end{align}
+
+\subsection{实验背景与目标}
+二阶电路是电路理论中的重要组成部分，其动态响应特性对信号处理、滤波器设计和控制系统的性能有重要影响。通过分析二阶电路的微分方程，可以深入理解系统的动态行为。
+
+本实验的目标包括：
+\begin{itemize}
+    \item 推导二阶电路的微分方程，明确系统的数学模型。
+    \item 分析不同参数组合对系统响应的影响。
+    \item 为后续的电路设计和优化提供理论依据。
+\end{itemize}
+
+\subsection{微分方程推导过程}
+
+\subsubsection{基本定律应用}
+根据题目所示电路，应用基尔霍夫定律和元件特性，推导系统的微分方程。
+
+\paragraph{基尔霍夫电压定律（KVL）:}
+电路中，电压源 $u_s(t)$ 等于电感 $L$ 和电容 $C$ 上的电压之和：
+\begin{equation}
+u_s(t) = L\frac{di_L(t)}{dt} + u_c(t)
+\end{equation}
+
+\paragraph{基尔霍夫电流定律（KCL）:}
+电感电流 $i_L(t)$ 等于电阻 $G$ 和电容 $C$ 的电流之和：
+\begin{equation}
+i_L(t) = i_G(t) + i_C(t)
+\end{equation}
+
+\paragraph{元件特性:}
+电阻和电容的电流分别为：
+\begin{align}
+i_G(t) &= G u_c(t) \\
+i_C(t) &= C \frac{du_c(t)}{dt}
+\end{align}
+
+\subsubsection{方程推导}
+将元件特性代入 KCL 方程，得到：
+\begin{equation}
+i_L(t) = G u_c(t) + C \frac{du_c(t)}{dt}
+\end{equation}
+
+将上述表达式代入 KVL 方程，整理后得到：
+\begin{equation}
+u_s(t) = L \frac{d}{dt} \left( G u_c(t) + C \frac{du_c(t)}{dt} \right) + u_c(t)
+\end{equation}
+
+展开并整理为标准形式：
+\begin{equation}
+LC \frac{d^2u_c(t)}{dt^2} + LG \frac{du_c(t)}{dt} + u_c(t) = u_s(t)
+\end{equation}
+
+进一步代入 $\alpha$ 和 $\omega_0$ 的定义，得到：
+\begin{equation}
+\frac{d^2u_c(t)}{dt^2} + 2\alpha \frac{du_c(t)}{dt} + \omega_0^2 u_c(t) = \omega_0^2 u_s(t)
+\end{equation}
+
+\subsection{不同参数下的微分方程}
+根据题目要求，分别计算不同参数组合下的微分方程。
+
+\subsubsection{案例 A}
+当 $L=0.5\,\text{H}$, $G=3\,\text{S}$, $C=1\,\text{F}$ 时：
+\begin{align}
+\alpha &= \frac{3}{2 \times 1} = 1.5 \\
+\omega_0 &= \frac{1}{\sqrt{0.5 \times 1}} = \sqrt{2} \approx 1.414
+\end{align}
+
+微分方程为：
+\begin{equation}
+\frac{d^2u_c(t)}{dt^2} + 3 \frac{du_c(t)}{dt} + 2 u_c(t) = 2 u_s(t)
+\end{equation}
+
+\subsubsection{案例 B}
+当 $L=0.4\,\text{H}$, $G=0.6\,\text{S}$, $C=0.1\,\text{F}$ 时：
+\begin{align}
+\alpha &= \frac{0.6}{2 \times 0.1} = 3 \\
+\omega_0 &= \frac{1}{\sqrt{0.4 \times 0.1}} = 5
+\end{align}
+
+微分方程为：
+\begin{equation}
+\frac{d^2u_c(t)}{dt^2} + 6 \frac{du_c(t)}{dt} + 25 u_c(t) = 25 u_s(t)
+\end{equation}
+
+\subsubsection{案例 C}
+当 $L=1\,\text{H}$, $G=4\,\text{S}$, $C=4\,\text{F}$ 时：
+\begin{align}
+\alpha &= \frac{4}{2 \times 4} = 0.5 \\
+\omega_0 &= \frac{1}{\sqrt{1 \times 4}} = 0.5
+\end{align}
+
+微分方程为：
+\begin{equation}
+\frac{d^2u_c(t)}{dt^2} + \frac{du_c(t)}{dt} + 0.25 u_c(t) = 0.25 u_s(t)
+\end{equation}
+
+\subsection{时域响应分析}
+
+\subsubsection{系统时域响应计算方法}
+要计算系统的时域响应，我们可以利用SciPy库中的信号处理工具。在SciPy中，可以使用线性时不变（LTI）系统模型直接计算单位冲激响应和单位阶跃响应，而不需要进行复杂的傅里叶反变换计算。
+
+对于标准形式的二阶系统传递函数：
+\begin{equation}
+H(s) = \frac{b_0}{a_2s^2 + a_1s + a_0} = \frac{\omega_0^2}{s^2 + 2\alpha s + \omega_0^2}
+\end{equation}
+
+其中分子系数为 $\text{num} = [\omega_0^2]$，分母系数为 $\text{den} = [1, 2\alpha, \omega_0^2]$。
+
+也可以直接使用物理参数形式：
+\begin{equation}
+H(s) = \frac{1}{LCs^2 + LGs + 1}
+\end{equation}
+其中分子系数为 $\text{num} = [1]$，分母系数为 $\text{den} = [LC, LG, 1]$。
+
+在Python中，我们可以使用以下代码计算系统响应：
+\begin{verbatim}
+from scipy.signal import lti, impulse, step
+
+# 创建LTI系统
+sys = lti(num, den)
+
+# 计算冲激响应和阶跃响应
+t_impulse, h = impulse(sys, T=t)
+# t_impulse: 计算得到的时间点数组
+# h: 对应时间点的冲激响应值
+
+t_step, g = step(sys, T=t)
+# t_step: 计算得到的时间点数组
+# g: 对应时间点的阶跃响应值
+# T=t 参数指定了计算响应的时间范围
+\end{verbatim}
+
+这种方法简洁高效，避免了复杂的数学推导，直接利用数值计算得到系统响应。impulse和step函数分别计算系统的单位冲激响应和单位阶跃响应，返回值中第一个是时间轴，第二个是对应的响应值。参数`T=t`指定了希望计算响应的时间点，如不提供，函数会自动选择合适的时间范围。
+
+\subsubsection{代码实现}
+单位冲激响应和单位阶跃响应的计算代码如下：
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{deta.jpg}
+    \caption{单位冲激响应代码}
+
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{step.jpg}
+    \caption{单位阶跃响应代码}
+
+\end{figure}
+
+\subsubsection{第一问总结}
+根据第一问的分析，我们使用scipy.signal库计算并绘制了三种情况下系统的两种响应：
+
+\paragraph{情况 A：过阻尼系统 ($\zeta > 1$)}
+\begin{itemize}
+    \item 参数：$L=0.5\,\text{H}$, $G=3\,\text{S}$, $C=1\,\text{F}$
+    \item 阻尼比：$\zeta \approx 1.061$
+    \item 响应特点：无振荡，平稳达到稳态
+\end{itemize}
+
+\paragraph{情况 B：欠阻尼系统 ($\zeta < 1$)}
+\begin{itemize}
+    \item 参数：$L=0.4\,\text{H}$, $G=0.6\,\text{S}$, $C=0.1\,\text{F}$
+    \item 阻尼比：$\zeta = 0.6$
+    \item 响应特点：有振荡，超调后达到稳态
+\end{itemize}
+
+\paragraph{情况 C：临界阻尼系统 ($\zeta = 1$)}
+\begin{itemize}
+    \item 参数：$L=1\,\text{H}$, $G=4\,\text{S}$, $C=4\,\text{F}$
+    \item 阻尼比：$\zeta = 1$
+    \item 响应特点：无振荡，最快达到稳态，无超调
+\end{itemize}
+
+图\ref{fig:impulse_response}展示了三种情况下的单位冲激响应对比：
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{combined_impulse_response.png}
+    \caption{三种情况下的单位冲激响应对比}
+    \label{fig:impulse_response}
+\end{figure}
+
+图\ref{fig:step_response}展示了三种情况下的单位阶跃响应对比：
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{combined_step_response.png}
+    \caption{三种情况下的单位阶跃响应对比}
+    \label{fig:step_response}
+\end{figure}
+
+\paragraph{响应曲线分析:}
+从冲激响应和阶跃响应的曲线图中，可以观察到几个重要特征：
+
+\begin{itemize}
+    \item \textbf{冲激响应特性分析}:
+    \begin{itemize}
+        \item 过阻尼系统（情况A）的冲激响应没有振荡，呈现平滑衰减曲线，初始值较大但衰减较快，对应现实中如重型悬挂系统、阻尼较大的机械系统等。
+        \item 欠阻尼系统（情况B）的冲激响应呈现明显的衰减振荡特性，系统能量在正负方向上交替转换，常见于轻型悬挂系统、弹簧-质量系统等。振荡频率由系统的自然频率决定，振幅随时间指数衰减。
+        \item 临界阻尼系统（情况C）的冲激响应平滑变化，无振荡且衰减较为平缓，表现出最佳的暂态特性，在控制系统设计中最为理想。
+    \end{itemize}
+
+    \item \textbf{阶跃响应特性分析}:
+    \begin{itemize}
+        \item 过阻尼系统（情况A）的阶跃响应无超调，缓慢上升至稳态值1，体现了系统的能量缓慢转移特性，适用于需要平稳过渡而不关注响应速度的场合。
+        \item 欠阻尼系统（情况B）的阶跃响应有明显的超调和振荡，但最终稳定在值1，这种响应类型在追求快速响应的控制系统中很常见，如快速定位系统、伺服电机等。
+        \item 临界阻尼系统（情况C）的阶跃响应最接近理想的爬升曲线，无超调且达到稳态的时间最短，是控制系统设计中的理想目标，代表了系统阻尼的最佳平衡点。
+    \end{itemize}
+
+    \item \textbf{增长趋势与稳态行为}:
+    \begin{itemize}
+        \item 所有系统的冲激响应最终都趋向于零，符合稳定系统的基本特性。
+        \item 所有系统的阶跃响应最终都趋向于同一稳态值1，这表明系统对直流信号有相同的增益。
+        \item 欠阻尼系统（情况B）在短时间内可以达到更高的峰值，但需要更长时间才能完全稳定。
+        \item 临界阻尼系统（情况C）提供了最佳的时间-幅值折中，是实际工程中常追求的设计目标。
+        \item 过阻尼系统（情况A）虽然稳定性最好，但响应速度最慢，在某些要求快速响应的场合可能不适用。
+    \end{itemize}
+\end{itemize}
+
+\subsection{系统频率响应分析}
+
+\subsubsection{频率响应函数推导}
+对系统的微分方程进行傅里叶变换，得到系统的频率响应函数。
+
+对于标准形式的系统方程：
+\begin{equation}
+\frac{d^2u_c(t)}{dt^2} + 2\alpha \frac{du_c(t)}{dt} + \omega_0^2 u_c(t) = \omega_0^2 u_s(t)
+\end{equation}
+
+进行傅里叶变换，并利用微分的傅里叶变换性质，得到：
+\begin{equation}
+(j\omega)^2 U_c(j\omega) + 2\alpha (j\omega) U_c(j\omega) + \omega_0^2 U_c(j\omega) = \omega_0^2 U_s(j\omega)
+\end{equation}
+
+化简上式：
+\begin{equation}
+(-\omega^2 + j2\alpha\omega + \omega_0^2) U_c(j\omega) = \omega_0^2 U_s(j\omega)
+\end{equation}
+
+频率响应函数 $H(j\omega)$ 为输出与输入的比值：
+\begin{equation}
+H(j\omega) = \frac{U_c(j\omega)}{U_s(j\omega)} = \frac{\omega_0^2}{-\omega^2 + j2\alpha\omega + \omega_0^2} = \frac{\omega_0^2}{(\omega_0^2-\omega^2) + j2\alpha\omega}
+\end{equation}
+
+\subsubsection{三种情况的频率响应函数}
+分别计算三种参数配置下的频率响应函数：
+
+\paragraph{情况 A（$L=0.5\,\text{H}$, $G=3\,\text{S}$, $C=1\,\text{F}$）:}
+\begin{equation}
+H_A(j\omega) = \frac{2}{-\omega^2 + j3\omega + 2} = \frac{2}{(2-\omega^2) + j3\omega}
+\end{equation}
+
+频率响应函数的幅值为：
+\begin{equation}
+|H_A(j\omega)| = \frac{2}{\sqrt{(2-\omega^2)^2 + (3\omega)^2}}
+\end{equation}
+
+相位为：
+\begin{equation}
+\angle H_A(j\omega) = -\arctan\frac{3\omega}{2-\omega^2}
+\end{equation}
+
+\paragraph{情况 B（$L=0.4\,\text{H}$, $G=0.6\,\text{S}$, $C=0.1\,\text{F}$）:}
+\begin{equation}
+H_B(j\omega) = \frac{25}{-\omega^2 + j6\omega + 25} = \frac{25}{(25-\omega^2) + j6\omega}
+\end{equation}
+
+频率响应函数的幅值为：
+\begin{equation}
+|H_B(j\omega)| = \frac{25}{\sqrt{(25-\omega^2)^2 + (6\omega)^2}}
+\end{equation}
+
+相位为：
+\begin{equation}
+\angle H_B(j\omega) = -\arctan\frac{6\omega}{25-\omega^2}
+\end{equation}
+
+\paragraph{情况 C（$L=1\,\text{H}$, $G=4\,\text{S}$, $C=4\,\text{F}$）:}
+\begin{equation}
+H_C(j\omega) = \frac{0.25}{-\omega^2 + j\omega + 0.25} = \frac{0.25}{(0.25-\omega^2) + j\omega}
+\end{equation}
+
+频率响应函数的幅值为：
+\begin{equation}
+|H_C(j\omega)| = \frac{0.25}{\sqrt{(0.25-\omega^2)^2 + \omega^2}}
+\end{equation}
+
+相位为：
+\begin{equation}
+\angle H_C(j\omega) = -\arctan\frac{\omega}{0.25-\omega^2}
+\end{equation}
+
+\begin{verbatim}
+sys.bode(omega) 是 scipy.signal.lti 对象的一个方法，用于计算系统的伯德图（Bode Plot）。我们可以使用bode函数来直接求相位
+（实际上也可以把频率直接作为自变量传入一个写好的系统频率响应函数中） 
+w：频率向量（单位通常是弧度/秒）。
+mag：幅值（单位通常是分贝，dB）。
+phase：相位（单位通常是度）。
+\end{verbatim}
+
+代码和输出结果如下：
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{22.jpg}
+    \caption{系统频率响应函数代码}
+
+\end{figure}
+
+
+\subsubsection{波特图分析}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{2.jpg}
+    \caption{系统的幅度频率响应波特图}
+    \label{fig:bode_plot}
+\end{figure}
+
+图\ref{fig:bode_plot}展示了系统的幅度频率响应波特图。从波特图中可以观察到以下特性：
+
+\begin{itemize}
+    \item \textbf{低频特性}：在低频区域（$\omega \ll \omega_0$），系统增益近似为常数（0 dB），表现为全通特性。这意味着系统能够无失真地传递低频信号，这与理想的低通滤波器特性相符。
+    
+    \item \textbf{高频特性}：随着频率增加（$\omega \gg \omega_0$），系统增益以 -40 dB/decade 的斜率下降，这表明系统在高频区域的衰减率为频率平方的倒数，符合二阶系统的理论特性。
+    
+    \item \textbf{截止频率处特性}：在截止频率附近（$\omega \approx \omega_0$），根据系统的阻尼比不同，波特图表现出不同的特性：
+    \begin{itemize}
+        \item 对于欠阻尼系统（阻尼比 $\zeta < 1$），在截止频率附近出现明显的共振峰，幅度超过 0 dB。
+        \item 对于临界阻尼系统（阻尼比 $\zeta = 1$），无共振峰，平滑过渡。
+        \item 对于过阻尼系统（阻尼比 $\zeta > 1$），也无共振峰，但过渡更加平缓。
+    \end{itemize}
+\end{itemize}
+
+\paragraph{工程应用意义：}
+系统的波特图特性与现实中许多物理系统相符合，例如：
+
+\begin{itemize}
+    \item \textbf{机械悬挂系统}：汽车的悬挂系统通常被设计为欠阻尼或临界阻尼，以平衡舒适性和响应速度。波特图中的共振峰对应于悬挂系统在特定频率下的振动放大效应。
+    
+    \item \textbf{音频均衡器}：音响系统中的均衡器常利用二阶滤波器特性，通过调整阻尼比来实现不同的声音效果。过阻尼设置提供平滑的频率响应，而欠阻尼设置则可强调特定频段。
+    
+    \item \textbf{电子控制系统}：在控制系统设计中，通过波特图分析系统稳定性和动态响应，工程师可以选择合适的阻尼比，在响应速度和稳定性之间取得平衡。
+\end{itemize}
+
+波特图分析揭示了系统在频域的基本特性，这些特性与时域响应直接相关：高阻尼比导致更平缓的频率响应和更少的时域振荡，而低阻尼比则导致更尖锐的频率响应和更明显的时域振荡。这种关联使工程师能够通过调整系统参数来满足特定的性能要求。
+
+\subsection{系统滤波特性分析}
+
+\subsubsection{阻尼比与系统类型}
+系统的阻尼比 $\zeta = \frac{\alpha}{\omega_0}$ 决定了系统的响应类型：
+\begin{itemize}
+    \item 情况 A：$\zeta = \frac{1.5}{1.414} \approx 1.061 > 1$，系统呈过阻尼特性
+    \item 情况 B：$\zeta = \frac{3}{5} = 0.6 < 1$，系统呈欠阻尼特性
+    \item 情况 C：$\zeta = \frac{0.5}{0.5} = 1$，系统呈临界阻尼特性
+\end{itemize}
+
+\subsubsection{系统滤波性质综合分析}
+基于前述时域和频域分析结果，我们可以全面评估该二阶系统的滤波特性：
+
+\subsubsection{低通滤波特性}
+从频率响应函数和波特图分析中可以明确看出，该二阶电路系统本质上表现为低通滤波器：
+\begin{itemize}
+    \item 在低频区域 ($\omega \ll \omega_0$)，幅频特性近似为常数值1（0 dB），系统能够无失真地传输低频信号。
+    \item 在高频区域 ($\omega \gg \omega_0$)，幅频特性以 -40 dB/decade 的斜率下降，有效抑制高频信号。这种衰减率是二阶系统的典型特征。
+    \item 截止频率 $\omega_c$ 近似等于系统的无阻尼自然频率 $\omega_0$，在该频率处幅频特性下降约3 dB。
+\end{itemize}
+
+\subsubsection{时域特性与滤波性能的关系}
+系统的时域响应特性与其滤波性能密切相关：
+\begin{itemize}
+    \item 冲激响应实质上反映了系统的脉冲传递特性，决定了系统对短暂信号的响应能力。欠阻尼系统 B 的振荡特性表明其可能对输入信号产生"振铃效应"，而过阻尼系统 A 和临界阻尼系统 C 则能更平滑地处理输入信号。
+    
+    \item 阶跃响应反映了系统对突变信号的处理能力。系统的上升时间（rise time）与其带宽成反比，这解释了为什么具有较高自然频率 $\omega_0$ 的系统 B 响应更快。而系统 C 作为临界阻尼系统，在不引入过冲的前提下实现了最短的建立时间（settling time）。
+\end{itemize}
+
+\subsubsection{实际应用中的选择}
+根据具体应用需求，三种不同参数配置的系统各有优势：
+\begin{itemize}
+    \item \textbf{情况 A（过阻尼系统）}：适用于要求信号平滑过渡、不允许超调的场合，如精密仪器中的信号处理。其频率响应平缓，相位失真小，但带宽利用率较低。
+    
+    \item \textbf{情况 B（欠阻尼系统）}：适用于需要高频率选择性和快速响应的场合，如某些通信系统中的信号滤波。其频率响应在截止频率附近有较陡的过渡带，但可能引入相位失真。
+    
+    \item \textbf{情况 C（临界阻尼系统）}：是工程上最常用的配置，提供了响应速度和稳定性之间的最佳平衡，适用于大多数控制系统和信号处理应用。
+\end{itemize}
+
+\subsubsection{时频域特性的统一视角}
+从系统理论的角度，时域和频域特性是同一系统不同表现形式，它们通过傅里叶变换紧密关联：
+
+\begin{itemize}
+    \item 系统的阻尼比 $\zeta$ 同时决定了时域上的过冲和震荡特性，以及频域上截止频率附近的共振峰高度。阻尼比越小，时域震荡越显著，频域共振峰越高。
+    
+    \item 自然频率 $\omega_0$ 决定了系统的截止频率，同时影响时域响应速度。较高的 $\omega_0$ 意味着更宽的通带和更快的时域响应。
+    
+    \item 系统冲激响应的衰减速率（由 $\alpha$ 决定）直接关联到频域响应的过渡带宽度。衰减越快，过渡带越宽。
+\end{itemize}
+
+综上所述，该二阶电路系统展现出典型的低通滤波特性，其具体表现取决于系统参数配置。通过调整电路中的 $L$、$G$ 和 $C$ 值，可以设计出满足不同应用需求的滤波器，从带有共振峰的欠阻尼滤波器到平滑过渡的过阻尼滤波器。这种参数可调性使得二阶系统在信号处理和控制系统中具有广泛的应用价值。
+
+\subsection{结论}
+通过对三种不同参数配置的二阶电路系统进行时域和频域分析，我们得到以下结论：
+\begin{itemize}
+    \item 系统参数决定了其阻尼特性，进而影响其时域和频域响应特性。
+    \item 过阻尼系统（情况A）表现为低通特性，响应平稳无振荡。
+    \item 欠阻尼系统（情况B）表现为带通特性，响应有振荡。
+    \item 临界阻尼系统（情况C）表现为平滑的低通特性，响应最快达到稳态。
+\end{itemize}
+这些分析结果对于理解系统的动态行为和设计满足特定性能要求的电路系统具有重要意义。
+\section{实验四}
+
+\subsection{实验目的}
+
+\begin{itemize}
+    \item 理解线性时不变（LTI）离散系统的基本概念和特性
+    \item 掌握离散系统单位脉冲响应的求解方法
+    \item 学习使用卷积运算求解离散系统的零状态响应
+    \item 熟悉差分方程的表示方法及其在离散系统分析中的应用
+    \item 掌握使用Python编程实现离散系统响应分析的方法
+    \item 理解输入信号、系统响应和输出信号之间的时域关系
+    \item 培养通过编程解决信号与系统问题的能力
+\end{itemize}
+
+\subsection{实验题目}
+
+1. 已知某LTI离散系统的单位脉冲响应h[k] = u[k] - u[k - 3]，试编程求解该系统在激励f[k] = u[k] - u[k - 4]时的零状态响应y[k]，绘出其时域波形图，并说明序列f[k]和h[k]的时域宽度与y[k]的时域宽度的关系。
+2. 已知某LTI离散系统的差分方程如下：2y[k] - y[k - 1] + 3y[k - 2] = f[k] + 2f[k - 2]，试编程绘制该系统0~60时间范围内的单位脉冲响应波形。
+3. 已知某离散系统的差分方程为y[k] + 0.5y[k - 1] + y[k - 2] = f[k] - f[k - 1]，若输入信号为f[k] = e\^(-2k)u[k]，试编程绘制该系统在0 < k < 20时间间隔内的零状态响应。
+
+\subsection{实验过程}
+
+\subsubsection{题目一}
+
+问题大概如下求解：
+
+\begin{itemize}
+    \item 已知单位脉冲响应h[k] = u[k] - u[k - 3]，表示一个长度为3的矩形窗信号
+    \item 已知输入信号f[k] = u[k] - u[k - 4]，表示一个长度为4的矩形窗信号
+    \item 零状态响应y[k]可以通过卷积运算y[k] = f[k] * h[k]求得
+\end{itemize}
+
+编程实现​​：
+
+\begin{itemize}
+    \item 使用numpy定义h[k]和f[k]的离散序列
+    \item 调用np.convolve函数进行卷积运算
+    \item 使用matplotlib绘制三个信号的时域波形图
+\end{itemize}
+
+代码：
+
+\begin{lstlisting}[   % 进行参数设置
+    language=Python, % 设置语言
+    basicstyle=\ttfamily, % 设置字体族
+    breaklines=true, % 自动换行
+    keywordstyle=\bfseries\color{NavyBlue}, % 设置关键字为粗体，颜色为 NavyBlue
+    morekeywords={}, % 设置更多的关键字，用逗号分隔
+    emph={}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置边框与代码的距离
+  ]
+  """
+  时域宽度关系 | lab4-1.py
+  
+  作者：oyyp
+  时间：2025.4.1
+  学号：23336188
+  
+  任务：
+  已知某 LTI 离散系统的单位脉冲响应h[k] = u[k] − u[k − 3]，试编
+  程求解该系统在激励f[k] = u[k] − u[k − 4]时的零状态响应y[k]，绘
+  出其时域波形图，并说明序列f[k]和h[k]的时域宽度与y[k]的时域宽
+  度的关系。
+  """
+  import numpy as np
+  import matplotlib.pyplot as plt
+  plt.rcParams['font.sans-serif'] = ['SimHei']  # 显示中文
+  import os
+  
+  print("当前工作目录:", os.getcwd())  # 验证路径
+  output_dir = "results"
+  os.makedirs(output_dir, exist_ok=True)
+  
+  # 定义单位脉冲响应h[k]
+  h = np.array([1, 1, 1])  # h[k] = u[k] - u[k-3]
+  k_h = np.arange(len(h))  # k的值为0,1,2
+  
+  # 定义输入信号f[k]
+  f = np.array([1, 1, 1, 1])  # f[k] = u[k] - u[k-4]
+  k_f = np.arange(len(f))    # k的值为0,1,2,3
+  
+  # 计算卷积得到零状态响应y[k]
+  y = np.convolve(f, h, mode='full')
+  k_y = np.arange(len(y))    # y的k值为0到5
+  
+  # 画布
+  plt.figure(figsize=(10, 6))
+  
+  # 绘制h[k]
+  plt.subplot(3, 1, 1)
+  plt.stem(k_h, h, linefmt='b-', markerfmt='bo', basefmt=' ')
+  plt.xticks(k_h)
+  plt.title('单位脉冲响应 h[k]')
+  plt.xlabel('k')
+  plt.ylabel('Amplitude')
+  
+  # 绘制f[k]
+  plt.subplot(3, 1, 2)
+  plt.stem(k_f, f, linefmt='g-', markerfmt='go', basefmt=' ')
+  plt.xticks(k_f)
+  plt.title('输入信号 f[k]')
+  plt.xlabel('k')
+  plt.ylabel('Amplitude')
+  
+  # 绘制y[k]
+  plt.subplot(3, 1, 3)
+  plt.stem(k_y, y, linefmt='r-', markerfmt='ro', basefmt=' ')
+  plt.xticks(k_y)
+  plt.title('零状态响应 y[k]')
+  plt.xlabel('k')
+  plt.ylabel('Amplitude')
+  
+  plt.tight_layout()
+  
+  output_dir = "results"
+  os.makedirs(output_dir, exist_ok=True)
+  plt.savefig(os.path.join(output_dir, 'lab4-1.png'))
+  plt.show()
+  
+  # 时域宽度关系
+  print("h[k]的时域宽度为：", len(h))
+  print("f[k]的时域宽度为：", len(f))
+  print("y[k]的时域宽度为：", len(y))
+  print("结论：y[k]的时域宽度等于h[k]和f[k]的时域宽度之和减1，即3 + 4 - 1 = 6。")
+\end{lstlisting}
+
+\subsubsection{题目二}
+
+问题分析如下：
+
+\begin{itemize}
+    \item 给定差分方程：2y[k] - y[k - 1] + 3y[k - 2] = f[k] + 2f[k - 2]
+    \item 需要求解系统的单位脉冲响应h[k]
+    \item 可以通过对单位脉冲信号δ[k]的响应来获得h[k]
+\end{itemize}
+
+编程实现：
+
+\begin{itemize}
+    \item 使用scipy.signal.lfilter函数求解差分方程
+    \item 生成单位脉冲信号δ[k]
+    \item 绘制0~60时间范围内的h[k]波形
+\end{itemize}
+
+代码：
+
+\begin{lstlisting}[   % 进行参数设置
+    language=Python, % 设置语言
+    basicstyle=\ttfamily, % 设置字体族
+    breaklines=true, % 自动换行
+    keywordstyle=\bfseries\color{NavyBlue}, % 设置关键字为粗体，颜色为 NavyBlue
+    morekeywords={}, % 设置更多的关键字，用逗号分隔
+    emph={}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置边框与代码的距离
+  ]
+  """
+  单位脉冲响应波形 | lab4-2.py
+  
+  作者：oyyp
+  时间：2025.4.1
+  学号：23336188
+  
+  任务：
+  已知某 LTI 离散系统的差分方程如下：
+  2y[k] − y[k − 1] + 3y[k − 2] = f[k] + 2f[k − 2]，
+  试编程绘制该系统 0~60 时间范围内的单位脉冲响应波形。
+  """
+  
+  import numpy as np
+  import matplotlib.pyplot as plt
+  from scipy.signal import lfilter
+  plt.rcParams['font.sans-serif'] = ['SimHei']  # 显示中文
+  import os
+  
+  print("当前工作目录:", os.getcwd())  # 验证路径
+  output_dir = "results"
+  os.makedirs(output_dir, exist_ok=True)
+  
+  # 定义系统参数
+  b = [1, 0, 2]  # 分子系数 (f[k]侧)
+  a = [2, -1, 3] # 分母系数 (y[k]侧)
+  
+  # 生成单位脉冲信号δ[k]
+  k = np.arange(0, 61)  # 时间范围0~60
+  delta = np.zeros_like(k, dtype=float)
+  delta[0] = 1.0  # δ[0]=1，其余为0
+  
+  # 计算单位脉冲响应h[k]
+  h = lfilter(b, a, delta)
+  
+  # 绘制波形
+  plt.figure(figsize=(10, 4))
+  plt.stem(k, h, linefmt='b-', markerfmt='bo', basefmt=' ')
+  plt.xticks(np.arange(0, 61, 5))  # 横坐标间隔为5
+  plt.xlabel('时间 k')
+  plt.ylabel('幅度 h[k]')
+  plt.title('LTI离散系统的单位脉冲响应 (0 ≤ k ≤ 60)')
+  plt.grid(True)
+  
+  output_dir = "results"
+  os.makedirs(output_dir, exist_ok=True)
+  plt.savefig(os.path.join(output_dir, 'lab4-2.png'))
+  plt.show()
+\end{lstlisting}
+
+\subsubsection{题目三}
+
+问题分析如下：
+
+\begin{itemize}
+    \item 给定差分方程：y[k] + 0.5y[k - 1] + y[k - 2] = f[k] - f[k - 1]
+    \item 输入信号为：f[k] = e\^(-2k)u[k]
+    \item 需要求解0 < k < 20时间间隔内的零状态响应
+\end{itemize}
+
+编程实现：
+
+\begin{itemize}
+    \item 使用numpy生成输入信号f[k]
+    \item 使用scipy.signal.lfilter函数求解差分方程
+    \item 绘制0 < k < 20时间范围内的零状态响应
+\end{itemize}
+
+代码：
+
+\begin{lstlisting}[   % 进行参数设置
+    language=Python, % 设置语言
+    basicstyle=\ttfamily, % 设置字体族
+    breaklines=true, % 自动换行
+    keywordstyle=\bfseries\color{NavyBlue}, % 设置关键字为粗体，颜色为 NavyBlue
+    morekeywords={}, % 设置更多的关键字，用逗号分隔
+    emph={}, % 指定强调词，如果有多个，用逗号隔开
+    emphstyle=\bfseries\color{Rhodamine}, % 强调词样式设置
+    commentstyle=\itshape\color{black!50!white}, % 设置注释样式，斜体，浅灰色
+    stringstyle=\bfseries\color{PineGreen!90!black}, % 设置字符串样式
+    columns=flexible,
+    numbers=left, % 显示行号在左边
+    numbersep=2em, % 设置行号的具体位置
+    numberstyle=\footnotesize, % 缩小行号
+    frame=single, % 边框
+    framesep=1em % 设置边框与代码的距离
+  ]
+  """
+  差分方程 | lab4-3.py
+  
+  作者：oyyp
+  时间：2025.4.1
+  学号：23336188
+  
+  任务：
+  已知某离散系统的差分方程为
+  y[k] + 0.5y[k − 1] + y[k − 2] = f[k] − f[k − 1]，
+  若输入信号为f[k] = e^(−2k)u[k]，试编程绘制该系统在0 < k < 20时间
+  间隔内的零状态响应。
+  """
+  import numpy as np
+  import matplotlib.pyplot as plt
+  from scipy.signal import lfilter
+  plt.rcParams['font.sans-serif'] = ['SimHei']  # 显示中文
+  import os
+  
+  print("当前工作目录:", os.getcwd())  # 验证路径
+  output_dir = "results"
+  os.makedirs(output_dir, exist_ok=True)
+  
+  # 修复字体和符号显示问题
+  plt.rcParams['font.sans-serif'] = ['SimHei']    # 使用中文字体
+  plt.rcParams['axes.unicode_minus'] = False      # 正常显示负号
+  
+  # 定义系统参数
+  b = [1, -1]      # 分子系数 (输入侧 f[k] 的系数)
+  a = [1, 0.5, 1]  # 分母系数 (输出侧 y[k] 的系数)
+  
+  # 生成时间范围 k=0 到 k=20
+  k = np.arange(0, 21)  # 包含 0 和 20，共21个点
+  
+  # 计算输入信号 f[k] = e^(-2k)u[k]
+  f = np.exp(-2 * k)
+  
+  # 计算零状态响应 y[k]
+  y = lfilter(b, a, f)
+  
+  # 绘制波形
+  plt.figure(figsize=(10, 5))
+  plt.stem(k, y, linefmt='b-', markerfmt='bo', basefmt=' ', label='零状态响应')
+  plt.xticks(np.arange(0, 21, 2))  # 横坐标间隔为2
+  plt.xlabel('离散时间 k')
+  plt.ylabel('幅度 y[k]')
+  plt.title('离散系统的零状态响应 (0 ≤ k ≤ 20)')
+  plt.grid(True)
+  plt.legend()
+  
+  output_dir = "results"
+  os.makedirs(output_dir, exist_ok=True)
+  plt.savefig(os.path.join(output_dir, 'lab4-3.png'))
+  plt.show()
+\end{lstlisting}
+
+\subsection{实验结果}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/lab4-1.png}
+    \caption{实验结果1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/lab4-2.png}
+    \caption{实验结果2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/lab4-3.png}
+    \caption{实验结果3}
+\end{figure}
+
+\section{实验五}
+
+\subsection{实验题目}
+% 在这里填写实验题目
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/question.png}
+    \caption{question}
+    \label{fig:question}
+\end{figure}
+
+\subsection{实验背景}
+% 在这里填写实验背景和目的
+在信号与系统的学习过程中，傅里叶级数是分析与处理周期信号的重要工具。通过傅里叶级数展开，可以将一个复杂的周期信号表示为一组正弦函数或复指数函数的线性组合。这种分解方式不仅在理论分析中具有重要意义，而且在数字信号处理、通信系统、图像压缩等工程应用中也具有广泛用途。
+
+例如，矩形脉冲信号虽然在时域中存在突变，但在频域中可以通过有限项的正弦或复指数函数进行近似；三角波信号作为连续且分段线性变化的周期信号，其频谱能量集中，有助于研究傅里叶系数衰减特性与误差行为。本次实验就是围绕这两个信号展开的，旨在通过傅里叶级数展开和频谱分析，深入理解周期信号的频域特性及其在实际应用中的重要性。
+
+\subsection{实验过程与结果}
+\subsubsection{题目一：利用定义分别确定上述信号的复指数函数傅里叶展开系数}
+\paragraph{周期矩形脉冲函数的傅里叶级数分析}
+由图可知矩形脉冲函数的周期为$T=2$，基本角频率：
+\begin{equation}
+\omega_0 = \frac{2\pi}{T} = \pi
+\end{equation}
+
+信号表达式为：
+\begin{equation}
+f(t) = 
+\begin{cases}
+1, & -\frac{1}{2} < t < \frac{1}{2} \\
+0, & \text{其他时刻（周期延拓）}
+\end{cases}
+\end{equation}
+
+复指数傅里叶系数计算
+傅里叶系数的定义（复指数形式）：
+\begin{equation}
+F[n] = \frac{1}{T}\int_{-T/2}^{T/2} f(t)e^{-jn\omega_0t}dt
+\end{equation}
+
+代入$T=2$、$\omega_0=\pi$，并结合$f(t)$的定义域可得：
+\begin{equation}
+F[n] = \frac{1}{2}\int_{-1/2}^{1/2} e^{-jn\pi t}dt
+\end{equation}
+
+计算这个积分：
+\begin{align}
+F[n] &= \frac{1}{2} \cdot \left[\frac{e^{-jn\pi t}}{-jn\pi}\right]_{-1/2}^{1/2} \\
+&= \frac{1}{2} \cdot \frac{1}{-jn\pi}(e^{-jn\pi/2} - e^{jn\pi/2})
+\end{align}
+
+利用欧拉公式简化：
+\begin{equation}
+e^{-jn\pi/2} - e^{jn\pi/2} = -2j\sin(n\pi/2)
+\end{equation}
+
+因此，最终得到：
+\begin{equation}
+F[n] = 
+\begin{cases}
+\frac{\sin(n\pi/2)}{n\pi/2}, & n \neq 0 \\
+1, & n = 0
+\end{cases}
+\end{equation}
+
+这可以写成更紧凑的形式：
+\begin{equation}
+F[n] = \text{sinc}\left(\frac{n}{2}\right)
+\end{equation}
+其中$\text{sinc}(x) = \frac{\sin(\pi x)}{\pi x}$，而$\text{sinc}(0) = 1$。
+
+\paragraph{周期三角波函数的傅里叶级数分析}
+由图可观察到，三角波函数具有以下特征：
+\begin{itemize}
+    \item 周期$T=1$，所以$\omega_0=2\pi$
+    \item 三角波呈偶对称，线性上升与下降
+\end{itemize}
+
+该函数可定义为：
+\begin{equation}
+g(t) = 
+\begin{cases}
+4t+1, & -\frac{1}{2} \leq t < 0 \\
+-4t+1, & 0 \leq t < \frac{1}{2}
+\end{cases}
+\end{equation}
+（之后作周期延拓）
+
+复指数傅里叶系数计算
+傅里叶系数定义：
+\begin{equation}
+G[n] = \frac{1}{T}\int_{-T/2}^{T/2} g(t)e^{-jn\omega_0t}dt = \int_{-1/2}^{1/2} g(t)e^{-jn2\pi t}dt
+\end{equation}
+
+将积分拆为两段：
+\begin{equation}
+G[n] = \int_{-1/2}^{0} (4t+1)e^{-jn2\pi t}dt + \int_{0}^{1/2} (-4t+1)e^{-jn2\pi t}dt
+\end{equation}
+
+这个积分需要通过分部积分求解。由于$g(t)$是偶函数，其傅里叶系数是实数。
+最终经过计算和推导可得：
+
+\begin{equation}
+G[n] = \frac{1}{2}\text{sinc}^2\left(\frac{n}{2}\right)
+\end{equation}
+
+其中$\text{sinc}^2(x)$表示$\text{sinc}(x)$的平方。
+\subsubsection{题目二：试编程绘制当M等于 1，7，29，99 时，函数f(t)和g(t)的波形}
+
+本题要求使用傅里叶级数公式对矩形脉冲函数$f(t)$和三角波函数$g(t)$进行逼近，并观察不同谐波数量下的逼近效果。以下是代码实现的关键步骤：
+
+\begin{itemize}
+    \item \textbf{导入必要的库}：首先导入了numpy和matplotlib.pyplot。numpy用于数值计算，例如生成时间序列和进行复数运算；matplotlib.pyplot用于绘制图像，展示傅里叶级数逼近的结果。
+    
+    \item \textbf{定义基本参数}：$T$是信号的周期，这里矩形脉冲函数设置为2，三角波函数设置为1。$\omega_0$是基波频率，分别为$\pi$和$2\pi$。时间序列$t$使用np.linspace在合适的区间内生成足够多的时间点，用于后续信号的绘制。
+    
+    \item \textbf{定义傅里叶系数函数}：根据题目一的推导结果，$F[n]$是矩形脉冲信号的傅里叶系数函数，表示为sinc函数；$G[n]$是三角波信号的傅里叶系数函数，表示为sinc函数的平方。
+    
+    \item \textbf{定义傅里叶级数逼近函数}：$f_M(t, M)$是矩形波的傅里叶级数逼近函数，根据复指数形式的傅里叶级数展开式，将$-M$到$M$的谐波分量相加；$g_M(t, M)$是三角波的傅里叶级数逼近函数，原理相似。
+\end{itemize}
+
+代码使用了双子图结构，上图显示矩形脉冲函数的重构结果，下图显示三角波函数的重构结果。对于每种信号，分别使用$M$等于1、7、29和99的情况进行了模拟，以观察随着谐波数量增加，近似效果如何提高。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/ques2_code.png}
+    \caption{题目二代码}
+    \label{fig:ques2-code}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/ques2_result.png}
+    \caption{不同M值下f(t)和g(t)的波形图}
+    \label{fig:ques2-result}
+\end{figure}
+
+从结果可以观察到，随着谐波数量$M$的增加，傅里叶级数逼近的效果逐渐提高。对于矩形脉冲信号，即使在$M=99$时，在不连续点附近仍然存在吉布斯现象；而对于三角波函数，由于其连续性较好，收敛速度更快，在$M=29$时已经能很好地逼近原始信号.
+
+\subsubsection{题目三：在$t=1/2$和$-1/2$时，$f_M(t)$的值为多少?这个值随着$M$增加而变化吗?}
+
+\paragraph{理论分析}
+矩形脉冲函数$f(t)$在$t=\pm\frac{1}{2}$处发生不连续跳变。根据傅里叶级数的收敛性质，在信号的不连续点，级数收敛到该点左右极限的平均值。
+
+对于$t=-\frac{1}{2}$点：
+\begin{itemize}
+    \item 左极限：$f(-\frac{1}{2}^-)=0$（周期延拓的上一周期末尾）
+    \item 右极限：$f(-\frac{1}{2}^+)=1$（当前周期的起始）
+\end{itemize}
+
+对于$t=\frac{1}{2}$点：
+\begin{itemize}
+    \item 左极限：$f(\frac{1}{2}^-)=1$（当前周期的结束）
+    \item 右极限：$f(\frac{1}{2}^+)=0$（周期延拓的下一周期开始）
+\end{itemize}
+
+因此，理论上，随着$M$趋于无穷大，有：
+\begin{equation}
+f_M(\pm\frac{1}{2}) \to \frac{f(\pm\frac{1}{2}^-)+f(\pm\frac{1}{2}^+)}{2} = \frac{1+0}{2} = 0.5
+\end{equation}
+
+\paragraph{随着$M$增大时的实际表现}
+
+尽管理论收敛值为0.5，但实际计算中$f_M(t)$由有限项复指数之和构成，在不连续点处表现出明显的吉布斯现象(Gibbs phenomenon)：
+
+\begin{itemize}
+    \item \textbf{吉布斯现象}：在信号不连续点附近（例如$t=\pm\frac{1}{2}$），出现明显的振铃效应（过冲和下冲）。
+    
+    \item 即使$M \to \infty$，这种振铃不会完全消除，最大过冲约为跃变幅度的9\%左右。例如：
+    $f_M(-\frac{1}{2}) \approx 0.5 + 0.09 \approx 0.59$（具体数值取决于$M$）
+    
+    \item 随着$M$的增大：
+    \begin{itemize}
+        \item 振铃频率增高（震荡更加密集）
+        \item 振铃宽度变窄（集中在跳变点附近）
+        \item 过冲幅度不变（趋于理论极限值）
+        \item 在跳变点处，逼近值会在0.5上下震荡，并不稳定收敛
+    \end{itemize}
+\end{itemize}
+吉布斯现象表明，对于存在不连续点的信号，傅里叶级数在逼近过程中总有一定的误差，这是有限频率表示的固有限制。这种现象在信号处理、图像压缩等领域有重要意义，因为它揭示了带限系统（如数字滤波器）处理不连续信号时的基本限制。
+
+\subsubsection{题目四：分析傅里叶级数逼近中的超量误差}
+
+\paragraph{超量误差的理论分析}
+
+超量误差通常出现在信号的跳变点附近，如矩形脉冲信号$f(t)$的跳变点$t=\pm\frac{1}{2}$处。在这些跳变点，傅里叶级数会产生吉布斯现象，即使随着项数$M$增大，这种误差的幅度也不会完全消失。
+
+\paragraph{超量误差的估计}
+对于矩形脉冲信号$f(t)$，跳变幅度$\Delta=1$（从0跳变到1，或从1跳变到0）。根据吉布斯现象理论，超量误差的最大值趋于：
+\begin{equation}
+\epsilon_M = 0.089 \times \Delta = 0.089 \times 1 = 0.089
+\end{equation}
+
+因此，不论$M$取何值，当$M$足够大时，超量误差的最大值会趋向稳定，约为0.089，即超量误差的最大幅度约为8.949\%。
+
+\paragraph{随着$M$增加的误差变化规律}
+
+随着谐波数$M$的增大，傅里叶级数逼近原信号的效果总体上会越来越好：
+
+\begin{itemize}
+    \item \textbf{非跳变区域}：误差明显减小，逼近效果显著改善
+    \item \textbf{跳变点附近}：超量误差的幅度保持稳定，不会随$M$增大而减小
+    \item \textbf{振铃现象}：当$M$增大时，振铃频率增高，振铃的影响范围变窄，但最大幅度不变
+\end{itemize}
+
+\paragraph{当$M \to \infty$时的极限行为}
+
+当$M \to \infty$时，我们可以观察到以下现象：
+
+\begin{itemize}
+    \item 超量误差趋于稳定值，约为0.089
+    \item 超量误差不会随$M$增大而减小，这是吉布斯现象的本质特性
+    \item 误差的影响范围（振铃区域）会随着$M$增大而变窄，但振铃的幅度保持不变
+\end{itemize}
+
+\paragraph{超量误差的工程意义}
+
+吉布斯现象及其产生的超量误差在信号处理领域具有重要的实际意义：
+
+\begin{itemize}
+    \item 在数字信号处理中，低通滤波相当于截断高频分量，会导致类似的振铃效应
+    \item 在图像压缩技术中，例如JPEG，截断高频系数会在图像边缘产生类似的振铃伪影
+    \item 在通信系统中，带宽有限会导致脉冲信号传输时产生类似失真
+\end{itemize}
+
+为减轻吉布斯现象的影响，实际应用中可采用窗函数技术，如汉明窗、海宁窗等，通过对系数进行平滑加权，减小跳变点附近的振铃效应，但代价是牺牲一定的逼近精度.
+
+\subsubsection{题目五：分析三角波函数傅里叶级数的收敛特性}
+
+\paragraph{$g_M(t)$在$t=0$时的收敛性分析}
+
+$g(t)$是周期三角波函数，它在$t=0$处是连续的。三角波的傅里叶级数展式为：
+
+\begin{equation}
+g(t) = \sum_{n=-\infty}^{\infty} G[n]e^{jn\omega_0t}
+\end{equation}
+
+其中，傅里叶系数$G[n]$衰减速度较快（$\sim\frac{1}{n^2}$），这意味着高频分量对信号的贡献迅速减小。因此，$g_M(t)$的收敛速度相对较快，尤其与矩形脉冲函数相比。
+
+当$M$增大时，有限项傅里叶级数$g_M(t)$会越来越接近$g(t)$，并且在$t=0$处的收敛效果特别明显。这是因为$g(t)$在$t=0$处不仅连续，而且在该点附近的导数也是连续的（虽然在$t=0$处导数发生变化，但不存在跳变）。
+
+\paragraph{最大误差随$M$增大的变化规律}
+
+对于三角波函数，随着$M$增大，由于$g(t)$是一个连续且分段光滑的信号，其傅里叶系数$G[n]$以$\frac{1}{n^2}$的速度衰减，因此逼近误差会快速减小：
+
+\begin{itemize}
+    \item 在$t=0$处，由于没有不连续性，误差$|g(t)-g_M(t)|$随着$M$的增大逐渐减小，理论上能够任意接近零
+    \item $g_M(t)$会越来越精确地逼近$g(t)$，且最大误差会随着$M$增大而减小
+    \item 三角波函数的误差收敛速度约为$O(\frac{1}{M})$，明显快于矩形脉冲函数
+\end{itemize}
+
+
+\paragraph{与矩形脉冲信号$f_M(t)$的比较}
+
+对于矩形脉冲信号$f(t)$与三角波信号$g(t)$，它们的傅里叶级数收敛特性存在显著差异：
+
+\begin{itemize}
+    \item \textbf{矩形脉冲信号$f(t)$}：
+    \begin{itemize}
+        \item 存在不连续点，导致傅里叶级数出现吉布斯现象
+        \item 在跳变点附近，误差不会随着$M$增大而减小为零，而是稳定在一个固定值（约为跳变幅度的9\%）
+        \item 傅里叶系数$F[n]$以$\frac{1}{n}$的速度衰减，收敛较慢
+    \end{itemize}
+    
+    \item \textbf{三角波信号$g(t)$}：
+    \begin{itemize}
+        \item 连续且分段光滑，没有跳变点
+        \item 傅里叶级数收敛速度较快，误差随着$M$增大迅速减小
+        \item 不存在吉布斯现象
+        \item 傅里叶系数$G[n]$以$\frac{1}{n^2}$的速度衰减，收敛更快
+    \end{itemize}
+\end{itemize}
+
+\paragraph{结论}
+
+通过比较三角波与矩形脉冲信号的傅里叶级数收敛特性，我们可以得出以下重要结论：
+
+\begin{itemize}
+    \item 信号的连续性对其傅里叶级数收敛特性有决定性影响
+    \item 信号越光滑（导数的连续性越高），其傅里叶系数衰减越快，逼近误差减小得越快
+    \item 对于不连续信号，傅里叶级数在跳变点附近总会存在固定幅度的误差（吉布斯现象）
+    \item 在实际应用中，应当尽可能使用光滑信号，以获得更好的频域表示和重构效果
+\end{itemize}
+
+这一结论在信号处理、通信系统设计和滤波器设计中有重要的指导意义.
+
+\subsection{总结与反思}
+% 在这里总结实验收获和思考
+本次实验围绕吉布斯原理，加深了我们对周期信号傅里叶级数展开的理解。特别是：
+
+\begin{itemize}
+    \item 矩形脉冲函数的傅里叶级数以$\text{sinc}$函数形式呈现，说明其高频分量随着频率的增加而迅速衰减
+    \item 三角波函数作为偶函数，其傅里叶系数为实数，且以$\text{sinc}^2$函数的形式衰减，衰减速度比矩形脉冲更快
+    \item 通过比较两种信号的频谱特性，可以观察到信号时域的平滑性与其频谱衰减速度之间的关系
+    \item 并且可以观察到吉布斯现象的影响，尤其是在矩形脉冲函数的跳变点附近，傅里叶级数的收敛性受到限制
+    \item 通过编程实现傅里叶级数的重构，观察到随着谐波数量$M$的增加，逼近效果逐渐提高，但在跳变点附近仍然存在超量误差
+    \item 在实际应用中，吉布斯现象的存在提示我们在信号处理时需要考虑到不连续性对频谱的影响
+    \item 三角波函数的傅里叶级数收敛速度较快，且不存在吉布斯现象，这使得其在实际应用中更具优势
+    \item 通过对比两种信号的傅里叶级数收敛特性，进一步理解了信号的连续性和光滑性对频谱特性的影响
+\end{itemize}
+
+\end{document}

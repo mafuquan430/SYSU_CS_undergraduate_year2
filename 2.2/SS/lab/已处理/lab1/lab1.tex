@@ -1,0 +1,307 @@
+\documentclass[a4paper,12pt]{article}
+
+% 基础数学支持
+\usepackage{amsmath,amssymb,amsthm}
+
+% 页面设置
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+
+% 图形支持
+\usepackage{graphicx}
+\graphicspath{{../img/}}  % 确保图片目录正确
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{float}  % 添加float包以支持H选项
+
+% 页眉页脚
+\usepackage{fancyhdr}
+
+% 标题格式
+\usepackage{titlesec}
+
+% 段落首行缩进
+\usepackage{indentfirst}
+
+% 数学工具扩展
+\usepackage{mathtools}
+
+% 中文支持
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setCJKmainfont[BoldFont={SimHei}]{SimSun}
+
+% 页面设置
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{实验一：信号的产生与表示}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\headheight}{14.5pt}
+
+% 标题格式设置
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+
+% 定义环境
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\title{实验一：信号的产生与表示}
+
+\begin{document}
+\maketitle
+
+\section{实验题目}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{question_lab1.png} % 调整图片宽度从0.8变为0.6
+    \caption{实验题目}
+\end{figure}
+
+\section{实验思路}
+\subsection{理论分析}
+本实验通过编程实现信号的生成与表示，主要包括以下内容：
+\begin{itemize}
+    \item 生成并绘制不同形式的信号波形。
+    \item 生成并播放不同频率的声音信号，分析其特点。
+    \item 生成灰度图像，灰度值按正弦信号规律变化。
+\end{itemize}
+
+\subsection{编程思路}
+\begin{itemize}
+    \item 使用Python的NumPy库生成信号数据，Matplotlib库绘制信号波形。
+    \item 使用SoundDevice库播放声音信号。
+    \item 通过循环和正弦函数生成灰度图像。
+\end{itemize}
+
+\section{实验过程}
+\subsection{任务1：移位信号求解与绘制}
+根据题目要求，定义信号：
+\[
+f(t) = \left(1 + \frac{t}{3}\right) \cdot \left(u(t+3) - u(t-1)\right)
+\]
+其中，$u(t)$ 为单位阶跃函数。通过对 $f(t)$ 进行以下变换，得到新的信号：
+\begin{itemize}
+    \item $f(t+2)$：信号向左平移2个单位。
+    \item $f(t-2)$：信号向右平移2个单位。
+    \item $f(-t)$：信号关于纵轴对称。
+    \item $f(2t)$：信号在时间轴上压缩为原来的一半。
+    \item $-f(t)$：信号幅度取反。
+    \item $f(t)\sin(2\pi t)$：信号与正弦函数相乘。
+\end{itemize}
+
+在实现过程中，主要使用了以下库和函数：
+\begin{itemize}
+    \item \textbf{NumPy库}：
+    \begin{itemize}
+        \item \texttt{np.where(condition, x, y)}：根据条件生成数组，用于定义单位阶跃函数 $u(t)$。
+        \item \texttt{np.sin()}：计算正弦函数值。
+    \end{itemize}
+    \item \textbf{Matplotlib库}：
+    \begin{itemize}
+        \item \texttt{plt.plot()}：绘制曲线。
+        \item \texttt{plt.legend()}：添加图例，标注每条曲线的含义。
+    \end{itemize}
+\end{itemize}
+
+源代码分析：
+\begin{verbatim}
+# 定义单位阶跃函数
+def u(t):
+    return np.where(t >= 0, 1, 0)  # t>=0时为1，否则为0
+
+# 定义信号f(t)
+def f(t):
+    return (1 + t/3) * (u(t + 3) - u(t - 1))  # 线性项与窗口函数相乘
+
+# 定义变换后的信号
+def f_t_plus_2(t):
+    return f(t + 2)  # 向左平移2个单位
+
+def f_t_minus_2(t):
+    return f(t - 2)  # 向右平移2个单位
+
+def f_minus_t(t):
+    return f(-t)     # 时间反转（关于y轴对称）
+
+def f_2t(t):
+    return f(2 * t)  # 时间压缩为一半
+
+def negative_f(t):
+    return -f(t)     # 幅值取反
+
+def f_t_times_sin(omega, t):
+    return f(t) * np.sin(omega * t)  # 与正弦函数相乘
+\end{verbatim}
+
+具体实现见 \texttt{task1\_week1.py}。
+
+\subsection{任务2：信号波形绘制}
+根据实验要求，生成以下信号并绘制波形：
+\begin{itemize}
+    \item $f_1(t) = \sin(2\pi \cdot 440t)$
+    \item $f_2(t) = \exp(10t) \sin(2\pi \cdot 440t)$
+    \item $f_3(t) = \exp(-10t) \sin(2\pi \cdot 440t)$
+\end{itemize}
+
+在实现过程中，主要使用了以下库和函数：
+\begin{itemize}
+    \item \textbf{NumPy库}：用于科学计算的Python库，提供了大量的数学函数和数组操作功能。
+    \begin{itemize}
+        \item \texttt{np.linspace(start, stop, num)}：创建等间距数列，用于生成时间序列。
+        \item \texttt{np.sin()}：计算正弦函数值，用于生成正弦信号。
+        \item \texttt{np.exp()}：计算自然指数函数值，用于生成指数衰减/增长信号。
+    \end{itemize}
+    \item \textbf{Matplotlib库}：用于创建可视化图表的Python库。
+    \begin{itemize}
+        \item \texttt{plt.figure()}：创建图形窗口。
+        \item \texttt{plt.plot()}：绘制曲线，参数包括x坐标数组、y坐标数组和标签。
+        \item \texttt{plt.subplot()}：创建子图，便于在一个窗口中显示多个图形。
+        \item \texttt{plt.title()}、\texttt{plt.xlabel()}、\texttt{plt.ylabel()}：设置图表标题和轴标签。
+    \end{itemize}
+\end{itemize}
+
+源代码分析：
+\begin{verbatim}
+# 设置采样率
+sampling_rate = 8000
+
+# 定义时间范围，1秒内采样
+t = np.linspace(0, 1, sampling_rate, endpoint=False)
+
+# 定义信号
+f1 = np.sin(2 * np.pi * 440 * t)  # 纯正弦信号
+f2 = np.exp(10 * t) * np.sin(2 * np.pi * 440 * t)  # 指数增长调制
+f3 = np.exp(-10 * t) * np.sin(2 * np.pi * 440 * t)  # 指数衰减调制
+
+# 创建子图并绘制信号
+fig, axs = plt.subplots(2, 1, figsize=(10, 10))
+axs[0].plot(t, f1, label='f1(t) = sin(2π × 440t)')
+axs[0].plot(t, f3, label='f3(t) = exp(-10t) sin(2π × 440t)')
+# ...设置图表属性...
+\end{verbatim}
+
+具体实现见 \texttt{task2\_week1.py}。
+
+\subsection{任务3：声音信号生成与播放}
+生成6秒长的声音信号，频率依次为494Hz、440Hz、392Hz、440Hz、494Hz、494Hz，每种频率持续1秒。
+
+在本任务中，我们使用了：
+\begin{itemize}
+    \item \textbf{sounddevice库}：用于音频播放和录制的Python库。
+    \begin{itemize}
+        \item \texttt{sd.play(signal, sampling\_rate)}：播放音频信号，参数为信号数组和采样率。
+        \item \texttt{sd.wait()}：等待音频播放完成。
+        \item \texttt{sd.sleep()}：暂停指定的毫秒数。
+    \end{itemize}
+    \item \textbf{采样率(sampling\_rate)}：设置为8000Hz，表示每秒采样8000个点，足以满足人耳对声音频率的感知需求（奈奎斯特定理要求采样率至少为最高频率的2倍）。
+    \item \textbf{信号合成}：使用前述的NumPy函数生成正弦波，并通过指数函数调制振幅，使声音有渐变效果。
+\end{itemize}
+
+源代码分析：
+\begin{verbatim}
+# 设置采样率和时间范围
+sampling_rate = 8000
+t = np.linspace(0, 6, sampling_rate * 6, endpoint=False)
+
+# 定义频率序列
+Frequencies = [494, 440, 392, 440, 494, 494]
+
+# 生成信号的函数
+def generate_signal(F):
+    return np.exp(10 * t) * np.sin(2 * np.pi * F * t)
+
+# 播放信号的函数
+def play_signal(signal):
+    sd.play(signal, sampling_rate)
+    sd.wait()
+
+# 遍历频率序列，生成并播放每个频率的信号
+for i, F in enumerate(Frequencies):
+    signal = generate_signal(F)
+    plot_signal(signal, f'Signal with Frequency {F} Hz')
+    play_signal(signal)
+    if i < len(Frequencies) - 1:
+        sd.sleep(1000)  # 等待1秒
+\end{verbatim}
+
+具体实现见 \texttt{task3\_week1.py}。通过这种方法，我们能够合成不同音调的声音，并通过声卡播放出来。
+
+\subsection{任务4：灰度图像生成}
+生成200$\times$200像素的灰度图像，灰度值按以下规律变化：
+\begin{itemize}
+    \item 垂直方向按正弦信号规律变化。
+    \item 水平方向按正弦信号规律变化。
+    \item 水平和垂直方向同时按正弦信号规律变化。
+\end{itemize}
+
+本任务主要使用了以下技术：
+\begin{itemize}
+    \item \textbf{二维数组操作}：使用NumPy的\texttt{np.zeros((rows, cols))}创建指定大小的零矩阵作为图像初始数据。
+    \item \textbf{图像数据生成}：
+    \begin{itemize}
+        \item 通过循环遍历图像的每个像素位置。
+        \item 利用\texttt{np.sin()}函数根据像素坐标计算灰度值。
+        \item 使用\texttt{.astype(np.uint8)}将浮点数转换为0-255范围内的无符号8位整数，适合灰度图像表示。
+    \end{itemize}
+    \item \textbf{图像显示}：使用Matplotlib的\texttt{plt.imshow()}函数显示图像，参数\texttt{cmap='gray'}指定使用灰度色彩映射。
+\end{itemize}
+
+源代码分析：
+\begin{verbatim}
+# 设置图像大小
+rows, cols = 200, 200
+
+# 生成垂直方向按正弦信号规律变化的图像
+img_vertical = np.zeros((rows, cols))
+for i in range(rows):
+    # 根据行索引i计算灰度值，灰度值随行数正弦变化
+    img_vertical[i, :] = 255 - (255 * (1 + np.sin(np.pi * i / rows))).astype(np.uint8)
+
+# 生成水平方向按正弦信号规律变化的图像
+img_horizontal = np.zeros((rows, cols))
+for j in range(cols):
+    # 根据列索引j计算灰度值，灰度值随列数正弦变化
+    img_horizontal[:, j] = 255 - (255 * (1 + np.sin(np.pi * j / cols))).astype(np.uint8)
+
+# 生成水平和垂直方向都按正弦信号规律变化的图像
+img_both = np.zeros((rows, cols))
+for i in range(rows):
+    for j in range(cols):
+        # 灰度值同时受行索引i和列索引j的正弦变化影响
+        img_both[i, j] = 255 - (255 * (1 + np.sin(np.pi * i / rows) * np.sin(np.pi * j / cols))).astype(np.uint8)
+\end{verbatim}
+
+具体实现见 \texttt{task4\_week1.py}。通过这种方法，我们能够创建具有特定灰度变化模式的图像，直观地展示信号在二维空间的分布特性。
+
+\section{实验结果}
+\subsection{任务1：移位信号求解与绘制}
+绘制的信号波形如下图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{task1img.png} % 确保图片文件存在
+    \caption{移位信号波形}
+\end{figure}
+
+\subsection{任务2：信号波形绘制}
+绘制的信号波形如下图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{lab1_2_8000Hz_img.png} % 确保图片文件存在
+    \caption{信号波形}
+\end{figure}
+
+\subsection{任务3：声音信号生成与播放}
+生成的声音信号播放时，频率变化明显，能够区分各个音调。具体生成音频见sound文件夹。
+
+\subsection{任务4：灰度图像生成}
+生成的灰度图像如下图所示：
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{task4img.png} % 确保图片文件存在
+    \caption{灰度图像}
+\end{figure}
+
+
+\end{document}

@@ -1,0 +1,318 @@
+\documentclass[a4paper]{article}
+
+\usepackage[UTF8]{ctex}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usepackage{amsmath}
+\setlength{\parindent}{2em}
+
+\title{信号与系统实验报告}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{实验题目}
+% 在这里填写实验题目
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/question.png}
+    \caption{question}
+    \label{fig:question}
+\end{figure}
+
+\section{实验背景}
+% 在这里填写实验背景和目的
+在信号与系统的学习过程中，傅里叶级数是分析与处理周期信号的重要工具。通过傅里叶级数展开，可以将一个复杂的周期信号表示为一组正弦函数或复指数函数的线性组合。这种分解方式不仅在理论分析中具有重要意义，而且在数字信号处理、通信系统、图像压缩等工程应用中也具有广泛用途。
+
+例如，矩形脉冲信号虽然在时域中存在突变，但在频域中可以通过有限项的正弦或复指数函数进行近似；三角波信号作为连续且分段线性变化的周期信号，其频谱能量集中，有助于研究傅里叶系数衰减特性与误差行为。本次实验就是围绕这两个信号展开的，旨在通过傅里叶级数展开和频谱分析，深入理解周期信号的频域特性及其在实际应用中的重要性。
+
+\section{实验过程与结果}
+\subsection{题目一：利用定义分别确定上述信号的复指数函数傅里叶展开系数}
+\subsubsection{周期矩形脉冲函数的傅里叶级数分析}
+由图可知矩形脉冲函数的周期为$T=2$，基本角频率：
+\begin{equation}
+\omega_0 = \frac{2\pi}{T} = \pi
+\end{equation}
+
+信号表达式为：
+\begin{equation}
+f(t) = 
+\begin{cases}
+1, & -\frac{1}{2} < t < \frac{1}{2} \\
+0, & \text{其他时刻（周期延拓）}
+\end{cases}
+\end{equation}
+
+复指数傅里叶系数计算
+傅里叶系数的定义（复指数形式）：
+\begin{equation}
+F[n] = \frac{1}{T}\int_{-T/2}^{T/2} f(t)e^{-jn\omega_0t}dt
+\end{equation}
+
+代入$T=2$、$\omega_0=\pi$，并结合$f(t)$的定义域可得：
+\begin{equation}
+F[n] = \frac{1}{2}\int_{-1/2}^{1/2} e^{-jn\pi t}dt
+\end{equation}
+
+计算这个积分：
+\begin{align}
+F[n] &= \frac{1}{2} \cdot \left[\frac{e^{-jn\pi t}}{-jn\pi}\right]_{-1/2}^{1/2} \\
+&= \frac{1}{2} \cdot \frac{1}{-jn\pi}(e^{-jn\pi/2} - e^{jn\pi/2})
+\end{align}
+
+利用欧拉公式简化：
+\begin{equation}
+e^{-jn\pi/2} - e^{jn\pi/2} = -2j\sin(n\pi/2)
+\end{equation}
+
+因此，最终得到：
+\begin{equation}
+F[n] = 
+\begin{cases}
+\frac{\sin(n\pi/2)}{n\pi/2}, & n \neq 0 \\
+1, & n = 0
+\end{cases}
+\end{equation}
+
+这可以写成更紧凑的形式：
+\begin{equation}
+F[n] = \text{sinc}\left(\frac{n}{2}\right)
+\end{equation}
+其中$\text{sinc}(x) = \frac{\sin(\pi x)}{\pi x}$，而$\text{sinc}(0) = 1$。
+
+\subsubsection{周期三角波函数的傅里叶级数分析}
+由图可观察到，三角波函数具有以下特征：
+\begin{itemize}
+    \item 周期$T=1$，所以$\omega_0=2\pi$
+    \item 三角波呈偶对称，线性上升与下降
+\end{itemize}
+
+该函数可定义为：
+\begin{equation}
+g(t) = 
+\begin{cases}
+4t+1, & -\frac{1}{2} \leq t < 0 \\
+-4t+1, & 0 \leq t < \frac{1}{2}
+\end{cases}
+\end{equation}
+（之后作周期延拓）
+
+复指数傅里叶系数计算
+傅里叶系数定义：
+\begin{equation}
+G[n] = \frac{1}{T}\int_{-T/2}^{T/2} g(t)e^{-jn\omega_0t}dt = \int_{-1/2}^{1/2} g(t)e^{-jn2\pi t}dt
+\end{equation}
+
+将积分拆为两段：
+\begin{equation}
+G[n] = \int_{-1/2}^{0} (4t+1)e^{-jn2\pi t}dt + \int_{0}^{1/2} (-4t+1)e^{-jn2\pi t}dt
+\end{equation}
+
+这个积分需要通过分部积分求解。由于$g(t)$是偶函数，其傅里叶系数是实数。
+最终经过计算和推导可得：
+
+\begin{equation}
+G[n] = \frac{1}{2}\text{sinc}^2\left(\frac{n}{2}\right)
+\end{equation}
+
+其中$\text{sinc}^2(x)$表示$\text{sinc}(x)$的平方。
+\subsection{题目二：试编程绘制当M等于 1，7，29，99 时，函数f(t)和g(t)的波形}
+
+本题要求使用傅里叶级数公式对矩形脉冲函数$f(t)$和三角波函数$g(t)$进行逼近，并观察不同谐波数量下的逼近效果。以下是代码实现的关键步骤：
+
+\begin{itemize}
+    \item \textbf{导入必要的库}：首先导入了numpy和matplotlib.pyplot。numpy用于数值计算，例如生成时间序列和进行复数运算；matplotlib.pyplot用于绘制图像，展示傅里叶级数逼近的结果。
+    
+    \item \textbf{定义基本参数}：$T$是信号的周期，这里矩形脉冲函数设置为2，三角波函数设置为1。$\omega_0$是基波频率，分别为$\pi$和$2\pi$。时间序列$t$使用np.linspace在合适的区间内生成足够多的时间点，用于后续信号的绘制。
+    
+    \item \textbf{定义傅里叶系数函数}：根据题目一的推导结果，$F[n]$是矩形脉冲信号的傅里叶系数函数，表示为sinc函数；$G[n]$是三角波信号的傅里叶系数函数，表示为sinc函数的平方。
+    
+    \item \textbf{定义傅里叶级数逼近函数}：$f_M(t, M)$是矩形波的傅里叶级数逼近函数，根据复指数形式的傅里叶级数展开式，将$-M$到$M$的谐波分量相加；$g_M(t, M)$是三角波的傅里叶级数逼近函数，原理相似。
+\end{itemize}
+
+代码使用了双子图结构，上图显示矩形脉冲函数的重构结果，下图显示三角波函数的重构结果。对于每种信号，分别使用$M$等于1、7、29和99的情况进行了模拟，以观察随着谐波数量增加，近似效果如何提高。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/ques2_code.png}
+    \caption{题目二代码}
+    \label{fig:ques2-code}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/ques2_result.png}
+    \caption{不同M值下f(t)和g(t)的波形图}
+    \label{fig:ques2-result}
+\end{figure}
+
+从结果可以观察到，随着谐波数量$M$的增加，傅里叶级数逼近的效果逐渐提高。对于矩形脉冲信号，即使在$M=99$时，在不连续点附近仍然存在吉布斯现象；而对于三角波函数，由于其连续性较好，收敛速度更快，在$M=29$时已经能很好地逼近原始信号.
+
+\subsection{题目三：在$t=1/2$和$-1/2$时，$f_M(t)$的值为多少?这个值随着$M$增加而变化吗?}
+
+\subsubsection{理论分析}
+矩形脉冲函数$f(t)$在$t=\pm\frac{1}{2}$处发生不连续跳变。根据傅里叶级数的收敛性质，在信号的不连续点，级数收敛到该点左右极限的平均值。
+
+对于$t=-\frac{1}{2}$点：
+\begin{itemize}
+    \item 左极限：$f(-\frac{1}{2}^-)=0$（周期延拓的上一周期末尾）
+    \item 右极限：$f(-\frac{1}{2}^+)=1$（当前周期的起始）
+\end{itemize}
+
+对于$t=\frac{1}{2}$点：
+\begin{itemize}
+    \item 左极限：$f(\frac{1}{2}^-)=1$（当前周期的结束）
+    \item 右极限：$f(\frac{1}{2}^+)=0$（周期延拓的下一周期开始）
+\end{itemize}
+
+因此，理论上，随着$M$趋于无穷大，有：
+\begin{equation}
+f_M(\pm\frac{1}{2}) \to \frac{f(\pm\frac{1}{2}^-)+f(\pm\frac{1}{2}^+)}{2} = \frac{1+0}{2} = 0.5
+\end{equation}
+
+\subsubsection{随着$M$增大时的实际表现}
+
+尽管理论收敛值为0.5，但实际计算中$f_M(t)$由有限项复指数之和构成，在不连续点处表现出明显的吉布斯现象(Gibbs phenomenon)：
+
+\begin{itemize}
+    \item \textbf{吉布斯现象}：在信号不连续点附近（例如$t=\pm\frac{1}{2}$），出现明显的振铃效应（过冲和下冲）。
+    
+    \item 即使$M \to \infty$，这种振铃不会完全消除，最大过冲约为跃变幅度的9\%左右。例如：
+    $f_M(-\frac{1}{2}) \approx 0.5 + 0.09 \approx 0.59$（具体数值取决于$M$）
+    
+    \item 随着$M$的增大：
+    \begin{itemize}
+        \item 振铃频率增高（震荡更加密集）
+        \item 振铃宽度变窄（集中在跳变点附近）
+        \item 过冲幅度不变（趋于理论极限值）
+        \item 在跳变点处，逼近值会在0.5上下震荡，并不稳定收敛
+    \end{itemize}
+\end{itemize}
+吉布斯现象表明，对于存在不连续点的信号，傅里叶级数在逼近过程中总有一定的误差，这是有限频率表示的固有限制。这种现象在信号处理、图像压缩等领域有重要意义，因为它揭示了带限系统（如数字滤波器）处理不连续信号时的基本限制。
+
+\subsection{题目四：分析傅里叶级数逼近中的超量误差}
+
+\subsubsection{超量误差的理论分析}
+
+超量误差通常出现在信号的跳变点附近，如矩形脉冲信号$f(t)$的跳变点$t=\pm\frac{1}{2}$处。在这些跳变点，傅里叶级数会产生吉布斯现象，即使随着项数$M$增大，这种误差的幅度也不会完全消失。
+
+\paragraph{超量误差的估计}
+对于矩形脉冲信号$f(t)$，跳变幅度$\Delta=1$（从0跳变到1，或从1跳变到0）。根据吉布斯现象理论，超量误差的最大值趋于：
+\begin{equation}
+\epsilon_M = 0.089 \times \Delta = 0.089 \times 1 = 0.089
+\end{equation}
+
+因此，不论$M$取何值，当$M$足够大时，超量误差的最大值会趋向稳定，约为0.089，即超量误差的最大幅度约为8.949\%。
+
+\subsubsection{随着$M$增加的误差变化规律}
+
+随着谐波数$M$的增大，傅里叶级数逼近原信号的效果总体上会越来越好：
+
+\begin{itemize}
+    \item \textbf{非跳变区域}：误差明显减小，逼近效果显著改善
+    \item \textbf{跳变点附近}：超量误差的幅度保持稳定，不会随$M$增大而减小
+    \item \textbf{振铃现象}：当$M$增大时，振铃频率增高，振铃的影响范围变窄，但最大幅度不变
+\end{itemize}
+
+\subsubsection{当$M \to \infty$时的极限行为}
+
+当$M \to \infty$时，我们可以观察到以下现象：
+
+\begin{itemize}
+    \item 超量误差趋于稳定值，约为0.089
+    \item 超量误差不会随$M$增大而减小，这是吉布斯现象的本质特性
+    \item 误差的影响范围（振铃区域）会随着$M$增大而变窄，但振铃的幅度保持不变
+\end{itemize}
+
+\subsubsection{超量误差的工程意义}
+
+吉布斯现象及其产生的超量误差在信号处理领域具有重要的实际意义：
+
+\begin{itemize}
+    \item 在数字信号处理中，低通滤波相当于截断高频分量，会导致类似的振铃效应
+    \item 在图像压缩技术中，例如JPEG，截断高频系数会在图像边缘产生类似的振铃伪影
+    \item 在通信系统中，带宽有限会导致脉冲信号传输时产生类似失真
+\end{itemize}
+
+为减轻吉布斯现象的影响，实际应用中可采用窗函数技术，如汉明窗、海宁窗等，通过对系数进行平滑加权，减小跳变点附近的振铃效应，但代价是牺牲一定的逼近精度.
+
+\subsection{题目五：分析三角波函数傅里叶级数的收敛特性}
+
+\subsubsection{$g_M(t)$在$t=0$时的收敛性分析}
+
+$g(t)$是周期三角波函数，它在$t=0$处是连续的。三角波的傅里叶级数展式为：
+
+\begin{equation}
+g(t) = \sum_{n=-\infty}^{\infty} G[n]e^{jn\omega_0t}
+\end{equation}
+
+其中，傅里叶系数$G[n]$衰减速度较快（$\sim\frac{1}{n^2}$），这意味着高频分量对信号的贡献迅速减小。因此，$g_M(t)$的收敛速度相对较快，尤其与矩形脉冲函数相比。
+
+当$M$增大时，有限项傅里叶级数$g_M(t)$会越来越接近$g(t)$，并且在$t=0$处的收敛效果特别明显。这是因为$g(t)$在$t=0$处不仅连续，而且在该点附近的导数也是连续的（虽然在$t=0$处导数发生变化，但不存在跳变）。
+
+\subsubsection{最大误差随$M$增大的变化规律}
+
+对于三角波函数，随着$M$增大，由于$g(t)$是一个连续且分段光滑的信号，其傅里叶系数$G[n]$以$\frac{1}{n^2}$的速度衰减，因此逼近误差会快速减小：
+
+\begin{itemize}
+    \item 在$t=0$处，由于没有不连续性，误差$|g(t)-g_M(t)|$随着$M$的增大逐渐减小，理论上能够任意接近零
+    \item $g_M(t)$会越来越精确地逼近$g(t)$，且最大误差会随着$M$增大而减小
+    \item 三角波函数的误差收敛速度约为$O(\frac{1}{M})$，明显快于矩形脉冲函数
+\end{itemize}
+
+
+\subsubsection{与矩形脉冲信号$f_M(t)$的比较}
+
+对于矩形脉冲信号$f(t)$与三角波信号$g(t)$，它们的傅里叶级数收敛特性存在显著差异：
+
+\begin{itemize}
+    \item \textbf{矩形脉冲信号$f(t)$}：
+    \begin{itemize}
+        \item 存在不连续点，导致傅里叶级数出现吉布斯现象
+        \item 在跳变点附近，误差不会随着$M$增大而减小为零，而是稳定在一个固定值（约为跳变幅度的9\%）
+        \item 傅里叶系数$F[n]$以$\frac{1}{n}$的速度衰减，收敛较慢
+    \end{itemize}
+    
+    \item \textbf{三角波信号$g(t)$}：
+    \begin{itemize}
+        \item 连续且分段光滑，没有跳变点
+        \item 傅里叶级数收敛速度较快，误差随着$M$增大迅速减小
+        \item 不存在吉布斯现象
+        \item 傅里叶系数$G[n]$以$\frac{1}{n^2}$的速度衰减，收敛更快
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{结论}
+
+通过比较三角波与矩形脉冲信号的傅里叶级数收敛特性，我们可以得出以下重要结论：
+
+\begin{itemize}
+    \item 信号的连续性对其傅里叶级数收敛特性有决定性影响
+    \item 信号越光滑（导数的连续性越高），其傅里叶系数衰减越快，逼近误差减小得越快
+    \item 对于不连续信号，傅里叶级数在跳变点附近总会存在固定幅度的误差（吉布斯现象）
+    \item 在实际应用中，应当尽可能使用光滑信号，以获得更好的频域表示和重构效果
+\end{itemize}
+
+这一结论在信号处理、通信系统设计和滤波器设计中有重要的指导意义.
+
+\section{总结与反思}
+% 在这里总结实验收获和思考
+本次实验围绕吉布斯原理，加深了我们对周期信号傅里叶级数展开的理解。特别是：
+
+\begin{itemize}
+    \item 矩形脉冲函数的傅里叶级数以$\text{sinc}$函数形式呈现，说明其高频分量随着频率的增加而迅速衰减
+    \item 三角波函数作为偶函数，其傅里叶系数为实数，且以$\text{sinc}^2$函数的形式衰减，衰减速度比矩形脉冲更快
+    \item 通过比较两种信号的频谱特性，可以观察到信号时域的平滑性与其频谱衰减速度之间的关系
+    \item 并且可以观察到吉布斯现象的影响，尤其是在矩形脉冲函数的跳变点附近，傅里叶级数的收敛性受到限制
+    \item 通过编程实现傅里叶级数的重构，观察到随着谐波数量$M$的增加，逼近效果逐渐提高，但在跳变点附近仍然存在超量误差
+    \item 在实际应用中，吉布斯现象的存在提示我们在信号处理时需要考虑到不连续性对频谱的影响
+    \item 三角波函数的傅里叶级数收敛速度较快，且不存在吉布斯现象，这使得其在实际应用中更具优势
+    \item 通过对比两种信号的傅里叶级数收敛特性，进一步理解了信号的连续性和光滑性对频谱特性的影响
+\end{itemize}
+\end{document}

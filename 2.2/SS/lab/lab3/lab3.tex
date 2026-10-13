@@ -1,0 +1,482 @@
+\documentclass[a4paper,12pt]{article}
+
+% 基础数学支持
+\usepackage{amsmath,amssymb,amsthm}
+
+% 页面设置
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+
+% 图形支持
+\usepackage{graphicx}
+\graphicspath{{../img/}}  % 明确指定图片目录位置
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+
+
+% 页眉页脚
+\usepackage{fancyhdr}
+
+% 标题格式
+\usepackage{titlesec}
+
+% 段落首行缩进
+\usepackage{indentfirst}
+
+% 数学工具扩展
+\usepackage{mathtools}
+
+% 中文支持
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setCJKmainfont[BoldFont={SimHei}]{SimSun}  % 注释掉复杂的字体设置
+
+% 页面设置
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{实验三：连续系统的响应}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\headheight}{14.5pt}
+
+% 标题格式设置
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+
+% 定义环境
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+
+\title{实验三：连续系统的响应}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{问题描述}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{qu.jpg}
+    \caption{二阶电路系统}
+    \label{fig:circuit}
+\end{figure}
+
+如图\ref{fig:circuit}所示的二阶电路，输入为电压源 $u_s(t)$，输出为电容电压 $u_c(t)$。其中定义
+\begin{align}
+    &\text{阻尼系数}\alpha = \frac{G}{2C}, \\
+    &\text{无阻尼自然频率}\omega_0 = \frac{1}{\sqrt{LC}},\\
+    &\text{阻尼比}\zeta = \frac{\alpha}{\omega_0} 
+\end{align}
+
+\section{实验背景与目标}
+二阶电路是电路理论中的重要组成部分，其动态响应特性对信号处理、滤波器设计和控制系统的性能有重要影响。通过分析二阶电路的微分方程，可以深入理解系统的动态行为。
+
+本实验的目标包括：
+\begin{itemize}
+    \item 推导二阶电路的微分方程，明确系统的数学模型。
+    \item 分析不同参数组合对系统响应的影响。
+    \item 为后续的电路设计和优化提供理论依据。
+\end{itemize}
+
+\section{微分方程推导过程}
+
+\subsection{基本定律应用}
+根据题目所示电路，应用基尔霍夫定律和元件特性，推导系统的微分方程。
+
+\paragraph{基尔霍夫电压定律（KVL）:}
+电路中，电压源 $u_s(t)$ 等于电感 $L$ 和电容 $C$ 上的电压之和：
+\begin{equation}
+u_s(t) = L\frac{di_L(t)}{dt} + u_c(t)
+\end{equation}
+
+\paragraph{基尔霍夫电流定律（KCL）:}
+电感电流 $i_L(t)$ 等于电阻 $G$ 和电容 $C$ 的电流之和：
+\begin{equation}
+i_L(t) = i_G(t) + i_C(t)
+\end{equation}
+
+\paragraph{元件特性:}
+电阻和电容的电流分别为：
+\begin{align}
+i_G(t) &= G u_c(t) \\
+i_C(t) &= C \frac{du_c(t)}{dt}
+\end{align}
+
+\subsection{方程推导}
+将元件特性代入 KCL 方程，得到：
+\begin{equation}
+i_L(t) = G u_c(t) + C \frac{du_c(t)}{dt}
+\end{equation}
+
+将上述表达式代入 KVL 方程，整理后得到：
+\begin{equation}
+u_s(t) = L \frac{d}{dt} \left( G u_c(t) + C \frac{du_c(t)}{dt} \right) + u_c(t)
+\end{equation}
+
+展开并整理为标准形式：
+\begin{equation}
+LC \frac{d^2u_c(t)}{dt^2} + LG \frac{du_c(t)}{dt} + u_c(t) = u_s(t)
+\end{equation}
+
+进一步代入 $\alpha$ 和 $\omega_0$ 的定义，得到：
+\begin{equation}
+\frac{d^2u_c(t)}{dt^2} + 2\alpha \frac{du_c(t)}{dt} + \omega_0^2 u_c(t) = \omega_0^2 u_s(t)
+\end{equation}
+
+\section{不同参数下的微分方程}
+根据题目要求，分别计算不同参数组合下的微分方程。
+
+\subsection{案例 A}
+当 $L=0.5\,\text{H}$, $G=3\,\text{S}$, $C=1\,\text{F}$ 时：
+\begin{align}
+\alpha &= \frac{3}{2 \times 1} = 1.5 \\
+\omega_0 &= \frac{1}{\sqrt{0.5 \times 1}} = \sqrt{2} \approx 1.414
+\end{align}
+
+微分方程为：
+\begin{equation}
+\frac{d^2u_c(t)}{dt^2} + 3 \frac{du_c(t)}{dt} + 2 u_c(t) = 2 u_s(t)
+\end{equation}
+
+\subsection{案例 B}
+当 $L=0.4\,\text{H}$, $G=0.6\,\text{S}$, $C=0.1\,\text{F}$ 时：
+\begin{align}
+\alpha &= \frac{0.6}{2 \times 0.1} = 3 \\
+\omega_0 &= \frac{1}{\sqrt{0.4 \times 0.1}} = 5
+\end{align}
+
+微分方程为：
+\begin{equation}
+\frac{d^2u_c(t)}{dt^2} + 6 \frac{du_c(t)}{dt} + 25 u_c(t) = 25 u_s(t)
+\end{equation}
+
+\subsection{案例 C}
+当 $L=1\,\text{H}$, $G=4\,\text{S}$, $C=4\,\text{F}$ 时：
+\begin{align}
+\alpha &= \frac{4}{2 \times 4} = 0.5 \\
+\omega_0 &= \frac{1}{\sqrt{1 \times 4}} = 0.5
+\end{align}
+
+微分方程为：
+\begin{equation}
+\frac{d^2u_c(t)}{dt^2} + \frac{du_c(t)}{dt} + 0.25 u_c(t) = 0.25 u_s(t)
+\end{equation}
+
+\section{时域响应分析}
+
+\subsection{系统时域响应计算方法}
+要计算系统的时域响应，我们可以利用SciPy库中的信号处理工具。在SciPy中，可以使用线性时不变（LTI）系统模型直接计算单位冲激响应和单位阶跃响应，而不需要进行复杂的傅里叶反变换计算。
+
+对于标准形式的二阶系统传递函数：
+\begin{equation}
+H(s) = \frac{b_0}{a_2s^2 + a_1s + a_0} = \frac{\omega_0^2}{s^2 + 2\alpha s + \omega_0^2}
+\end{equation}
+
+其中分子系数为 $\text{num} = [\omega_0^2]$，分母系数为 $\text{den} = [1, 2\alpha, \omega_0^2]$。
+
+也可以直接使用物理参数形式：
+\begin{equation}
+H(s) = \frac{1}{LCs^2 + LGs + 1}
+\end{equation}
+其中分子系数为 $\text{num} = [1]$，分母系数为 $\text{den} = [LC, LG, 1]$。
+
+在Python中，我们可以使用以下代码计算系统响应：
+\begin{verbatim}
+from scipy.signal import lti, impulse, step
+
+# 创建LTI系统
+sys = lti(num, den)
+
+# 计算冲激响应和阶跃响应
+t_impulse, h = impulse(sys, T=t)
+# t_impulse: 计算得到的时间点数组
+# h: 对应时间点的冲激响应值
+
+t_step, g = step(sys, T=t)
+# t_step: 计算得到的时间点数组
+# g: 对应时间点的阶跃响应值
+# T=t 参数指定了计算响应的时间范围
+\end{verbatim}
+
+这种方法简洁高效，避免了复杂的数学推导，直接利用数值计算得到系统响应。impulse和step函数分别计算系统的单位冲激响应和单位阶跃响应，返回值中第一个是时间轴，第二个是对应的响应值。参数`T=t`指定了希望计算响应的时间点，如不提供，函数会自动选择合适的时间范围。
+
+\subsection{代码实现}
+单位冲激响应和单位阶跃响应的计算代码如下：
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{deta.jpg}
+    \caption{单位冲激响应代码}
+
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{step.jpg}
+    \caption{单位阶跃响应代码}
+
+\end{figure}
+
+\subsection{第一问总结}
+根据第一问的分析，我们使用scipy.signal库计算并绘制了三种情况下系统的两种响应：
+
+\paragraph{情况 A：过阻尼系统 ($\zeta > 1$)}
+\begin{itemize}
+    \item 参数：$L=0.5\,\text{H}$, $G=3\,\text{S}$, $C=1\,\text{F}$
+    \item 阻尼比：$\zeta \approx 1.061$
+    \item 响应特点：无振荡，平稳达到稳态
+\end{itemize}
+
+\paragraph{情况 B：欠阻尼系统 ($\zeta < 1$)}
+\begin{itemize}
+    \item 参数：$L=0.4\,\text{H}$, $G=0.6\,\text{S}$, $C=0.1\,\text{F}$
+    \item 阻尼比：$\zeta = 0.6$
+    \item 响应特点：有振荡，超调后达到稳态
+\end{itemize}
+
+\paragraph{情况 C：临界阻尼系统 ($\zeta = 1$)}
+\begin{itemize}
+    \item 参数：$L=1\,\text{H}$, $G=4\,\text{S}$, $C=4\,\text{F}$
+    \item 阻尼比：$\zeta = 1$
+    \item 响应特点：无振荡，最快达到稳态，无超调
+\end{itemize}
+
+图\ref{fig:impulse_response}展示了三种情况下的单位冲激响应对比：
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{combined_impulse_response.png}
+    \caption{三种情况下的单位冲激响应对比}
+    \label{fig:impulse_response}
+\end{figure}
+
+图\ref{fig:step_response}展示了三种情况下的单位阶跃响应对比：
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{combined_step_response.png}
+    \caption{三种情况下的单位阶跃响应对比}
+    \label{fig:step_response}
+\end{figure}
+
+\paragraph{响应曲线分析:}
+从冲激响应和阶跃响应的曲线图中，可以观察到几个重要特征：
+
+\begin{itemize}
+    \item \textbf{冲激响应特性分析}:
+    \begin{itemize}
+        \item 过阻尼系统（情况A）的冲激响应没有振荡，呈现平滑衰减曲线，初始值较大但衰减较快，对应现实中如重型悬挂系统、阻尼较大的机械系统等。
+        \item 欠阻尼系统（情况B）的冲激响应呈现明显的衰减振荡特性，系统能量在正负方向上交替转换，常见于轻型悬挂系统、弹簧-质量系统等。振荡频率由系统的自然频率决定，振幅随时间指数衰减。
+        \item 临界阻尼系统（情况C）的冲激响应平滑变化，无振荡且衰减较为平缓，表现出最佳的暂态特性，在控制系统设计中最为理想。
+    \end{itemize}
+
+    \item \textbf{阶跃响应特性分析}:
+    \begin{itemize}
+        \item 过阻尼系统（情况A）的阶跃响应无超调，缓慢上升至稳态值1，体现了系统的能量缓慢转移特性，适用于需要平稳过渡而不关注响应速度的场合。
+        \item 欠阻尼系统（情况B）的阶跃响应有明显的超调和振荡，但最终稳定在值1，这种响应类型在追求快速响应的控制系统中很常见，如快速定位系统、伺服电机等。
+        \item 临界阻尼系统（情况C）的阶跃响应最接近理想的爬升曲线，无超调且达到稳态的时间最短，是控制系统设计中的理想目标，代表了系统阻尼的最佳平衡点。
+    \end{itemize}
+
+    \item \textbf{增长趋势与稳态行为}:
+    \begin{itemize}
+        \item 所有系统的冲激响应最终都趋向于零，符合稳定系统的基本特性。
+        \item 所有系统的阶跃响应最终都趋向于同一稳态值1，这表明系统对直流信号有相同的增益。
+        \item 欠阻尼系统（情况B）在短时间内可以达到更高的峰值，但需要更长时间才能完全稳定。
+        \item 临界阻尼系统（情况C）提供了最佳的时间-幅值折中，是实际工程中常追求的设计目标。
+        \item 过阻尼系统（情况A）虽然稳定性最好，但响应速度最慢，在某些要求快速响应的场合可能不适用。
+    \end{itemize}
+\end{itemize}
+
+\section{系统频率响应分析}
+
+\subsection{频率响应函数推导}
+对系统的微分方程进行傅里叶变换，得到系统的频率响应函数。
+
+对于标准形式的系统方程：
+\begin{equation}
+\frac{d^2u_c(t)}{dt^2} + 2\alpha \frac{du_c(t)}{dt} + \omega_0^2 u_c(t) = \omega_0^2 u_s(t)
+\end{equation}
+
+进行傅里叶变换，并利用微分的傅里叶变换性质，得到：
+\begin{equation}
+(j\omega)^2 U_c(j\omega) + 2\alpha (j\omega) U_c(j\omega) + \omega_0^2 U_c(j\omega) = \omega_0^2 U_s(j\omega)
+\end{equation}
+
+化简上式：
+\begin{equation}
+(-\omega^2 + j2\alpha\omega + \omega_0^2) U_c(j\omega) = \omega_0^2 U_s(j\omega)
+\end{equation}
+
+频率响应函数 $H(j\omega)$ 为输出与输入的比值：
+\begin{equation}
+H(j\omega) = \frac{U_c(j\omega)}{U_s(j\omega)} = \frac{\omega_0^2}{-\omega^2 + j2\alpha\omega + \omega_0^2} = \frac{\omega_0^2}{(\omega_0^2-\omega^2) + j2\alpha\omega}
+\end{equation}
+
+\subsection{三种情况的频率响应函数}
+分别计算三种参数配置下的频率响应函数：
+
+\paragraph{情况 A（$L=0.5\,\text{H}$, $G=3\,\text{S}$, $C=1\,\text{F}$）:}
+\begin{equation}
+H_A(j\omega) = \frac{2}{-\omega^2 + j3\omega + 2} = \frac{2}{(2-\omega^2) + j3\omega}
+\end{equation}
+
+频率响应函数的幅值为：
+\begin{equation}
+|H_A(j\omega)| = \frac{2}{\sqrt{(2-\omega^2)^2 + (3\omega)^2}}
+\end{equation}
+
+相位为：
+\begin{equation}
+\angle H_A(j\omega) = -\arctan\frac{3\omega}{2-\omega^2}
+\end{equation}
+
+\paragraph{情况 B（$L=0.4\,\text{H}$, $G=0.6\,\text{S}$, $C=0.1\,\text{F}$）:}
+\begin{equation}
+H_B(j\omega) = \frac{25}{-\omega^2 + j6\omega + 25} = \frac{25}{(25-\omega^2) + j6\omega}
+\end{equation}
+
+频率响应函数的幅值为：
+\begin{equation}
+|H_B(j\omega)| = \frac{25}{\sqrt{(25-\omega^2)^2 + (6\omega)^2}}
+\end{equation}
+
+相位为：
+\begin{equation}
+\angle H_B(j\omega) = -\arctan\frac{6\omega}{25-\omega^2}
+\end{equation}
+
+\paragraph{情况 C（$L=1\,\text{H}$, $G=4\,\text{S}$, $C=4\,\text{F}$）:}
+\begin{equation}
+H_C(j\omega) = \frac{0.25}{-\omega^2 + j\omega + 0.25} = \frac{0.25}{(0.25-\omega^2) + j\omega}
+\end{equation}
+
+频率响应函数的幅值为：
+\begin{equation}
+|H_C(j\omega)| = \frac{0.25}{\sqrt{(0.25-\omega^2)^2 + \omega^2}}
+\end{equation}
+
+相位为：
+\begin{equation}
+\angle H_C(j\omega) = -\arctan\frac{\omega}{0.25-\omega^2}
+\end{equation}
+
+\begin{verbatim}
+sys.bode(omega) 是 scipy.signal.lti 对象的一个方法，用于计算系统的伯德图（Bode Plot）。我们可以使用bode函数来直接求相位
+（实际上也可以把频率直接作为自变量传入一个写好的系统频率响应函数中） 
+w：频率向量（单位通常是弧度/秒）。
+mag：幅值（单位通常是分贝，dB）。
+phase：相位（单位通常是度）。
+\end{verbatim}
+
+代码和输出结果如下：
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{22.jpg}
+    \caption{系统频率响应函数代码}
+
+\end{figure}
+
+
+\subsection{波特图分析}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{2.jpg}
+    \caption{系统的幅度频率响应波特图}
+    \label{fig:bode_plot}
+\end{figure}
+
+图\ref{fig:bode_plot}展示了系统的幅度频率响应波特图。从波特图中可以观察到以下特性：
+
+\begin{itemize}
+    \item \textbf{低频特性}：在低频区域（$\omega \ll \omega_0$），系统增益近似为常数（0 dB），表现为全通特性。这意味着系统能够无失真地传递低频信号，这与理想的低通滤波器特性相符。
+    
+    \item \textbf{高频特性}：随着频率增加（$\omega \gg \omega_0$），系统增益以 -40 dB/decade 的斜率下降，这表明系统在高频区域的衰减率为频率平方的倒数，符合二阶系统的理论特性。
+    
+    \item \textbf{截止频率处特性}：在截止频率附近（$\omega \approx \omega_0$），根据系统的阻尼比不同，波特图表现出不同的特性：
+    \begin{itemize}
+        \item 对于欠阻尼系统（阻尼比 $\zeta < 1$），在截止频率附近出现明显的共振峰，幅度超过 0 dB。
+        \item 对于临界阻尼系统（阻尼比 $\zeta = 1$），无共振峰，平滑过渡。
+        \item 对于过阻尼系统（阻尼比 $\zeta > 1$），也无共振峰，但过渡更加平缓。
+    \end{itemize}
+\end{itemize}
+
+\paragraph{工程应用意义：}
+系统的波特图特性与现实中许多物理系统相符合，例如：
+
+\begin{itemize}
+    \item \textbf{机械悬挂系统}：汽车的悬挂系统通常被设计为欠阻尼或临界阻尼，以平衡舒适性和响应速度。波特图中的共振峰对应于悬挂系统在特定频率下的振动放大效应。
+    
+    \item \textbf{音频均衡器}：音响系统中的均衡器常利用二阶滤波器特性，通过调整阻尼比来实现不同的声音效果。过阻尼设置提供平滑的频率响应，而欠阻尼设置则可强调特定频段。
+    
+    \item \textbf{电子控制系统}：在控制系统设计中，通过波特图分析系统稳定性和动态响应，工程师可以选择合适的阻尼比，在响应速度和稳定性之间取得平衡。
+\end{itemize}
+
+波特图分析揭示了系统在频域的基本特性，这些特性与时域响应直接相关：高阻尼比导致更平缓的频率响应和更少的时域振荡，而低阻尼比则导致更尖锐的频率响应和更明显的时域振荡。这种关联使工程师能够通过调整系统参数来满足特定的性能要求。
+
+\section{系统滤波特性分析}
+
+\subsection{阻尼比与系统类型}
+系统的阻尼比 $\zeta = \frac{\alpha}{\omega_0}$ 决定了系统的响应类型：
+\begin{itemize}
+    \item 情况 A：$\zeta = \frac{1.5}{1.414} \approx 1.061 > 1$，系统呈过阻尼特性
+    \item 情况 B：$\zeta = \frac{3}{5} = 0.6 < 1$，系统呈欠阻尼特性
+    \item 情况 C：$\zeta = \frac{0.5}{0.5} = 1$，系统呈临界阻尼特性
+\end{itemize}
+
+\subsection{系统滤波性质综合分析}
+基于前述时域和频域分析结果，我们可以全面评估该二阶系统的滤波特性：
+
+\subsubsection{低通滤波特性}
+从频率响应函数和波特图分析中可以明确看出，该二阶电路系统本质上表现为低通滤波器：
+\begin{itemize}
+    \item 在低频区域 ($\omega \ll \omega_0$)，幅频特性近似为常数值1（0 dB），系统能够无失真地传输低频信号。
+    \item 在高频区域 ($\omega \gg \omega_0$)，幅频特性以 -40 dB/decade 的斜率下降，有效抑制高频信号。这种衰减率是二阶系统的典型特征。
+    \item 截止频率 $\omega_c$ 近似等于系统的无阻尼自然频率 $\omega_0$，在该频率处幅频特性下降约3 dB。
+\end{itemize}
+
+\subsubsection{时域特性与滤波性能的关系}
+系统的时域响应特性与其滤波性能密切相关：
+\begin{itemize}
+    \item 冲激响应实质上反映了系统的脉冲传递特性，决定了系统对短暂信号的响应能力。欠阻尼系统 B 的振荡特性表明其可能对输入信号产生"振铃效应"，而过阻尼系统 A 和临界阻尼系统 C 则能更平滑地处理输入信号。
+    
+    \item 阶跃响应反映了系统对突变信号的处理能力。系统的上升时间（rise time）与其带宽成反比，这解释了为什么具有较高自然频率 $\omega_0$ 的系统 B 响应更快。而系统 C 作为临界阻尼系统，在不引入过冲的前提下实现了最短的建立时间（settling time）。
+\end{itemize}
+
+\subsubsection{实际应用中的选择}
+根据具体应用需求，三种不同参数配置的系统各有优势：
+\begin{itemize}
+    \item \textbf{情况 A（过阻尼系统）}：适用于要求信号平滑过渡、不允许超调的场合，如精密仪器中的信号处理。其频率响应平缓，相位失真小，但带宽利用率较低。
+    
+    \item \textbf{情况 B（欠阻尼系统）}：适用于需要高频率选择性和快速响应的场合，如某些通信系统中的信号滤波。其频率响应在截止频率附近有较陡的过渡带，但可能引入相位失真。
+    
+    \item \textbf{情况 C（临界阻尼系统）}：是工程上最常用的配置，提供了响应速度和稳定性之间的最佳平衡，适用于大多数控制系统和信号处理应用。
+\end{itemize}
+
+\subsection{时频域特性的统一视角}
+从系统理论的角度，时域和频域特性是同一系统不同表现形式，它们通过傅里叶变换紧密关联：
+
+\begin{itemize}
+    \item 系统的阻尼比 $\zeta$ 同时决定了时域上的过冲和震荡特性，以及频域上截止频率附近的共振峰高度。阻尼比越小，时域震荡越显著，频域共振峰越高。
+    
+    \item 自然频率 $\omega_0$ 决定了系统的截止频率，同时影响时域响应速度。较高的 $\omega_0$ 意味着更宽的通带和更快的时域响应。
+    
+    \item 系统冲激响应的衰减速率（由 $\alpha$ 决定）直接关联到频域响应的过渡带宽度。衰减越快，过渡带越宽。
+\end{itemize}
+
+综上所述，该二阶电路系统展现出典型的低通滤波特性，其具体表现取决于系统参数配置。通过调整电路中的 $L$、$G$ 和 $C$ 值，可以设计出满足不同应用需求的滤波器，从带有共振峰的欠阻尼滤波器到平滑过渡的过阻尼滤波器。这种参数可调性使得二阶系统在信号处理和控制系统中具有广泛的应用价值。
+
+\section{结论}
+通过对三种不同参数配置的二阶电路系统进行时域和频域分析，我们得到以下结论：
+\begin{itemize}
+    \item 系统参数决定了其阻尼特性，进而影响其时域和频域响应特性。
+    \item 过阻尼系统（情况A）表现为低通特性，响应平稳无振荡。
+    \item 欠阻尼系统（情况B）表现为带通特性，响应有振荡。
+    \item 临界阻尼系统（情况C）表现为平滑的低通特性，响应最快达到稳态。
+\end{itemize}
+这些分析结果对于理解系统的动态行为和设计满足特定性能要求的电路系统具有重要意义。
+
+
+\end{document}
