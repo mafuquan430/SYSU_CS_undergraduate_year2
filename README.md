@@ -62,6 +62,8 @@
 | `*.pdf` | 由源码编译得到的成品（可直接阅读） |
 | `build/` | 编译中间文件，已在 `.gitignore` 中排除 |
 
+> 当前仓库内已有 **** 份报告完成 LaTeX 化（.tex 源码 + 编译好的同名 PDF）。
+
 报告统一使用 [`_template/sysucseexp.cls`](./_template/sysucseexp.cls)（中山大学计算机学院实验报告模板，自带封面、目录、页眉页脚与中文章节编号）。
 
 重新编译（需 TeX Live 2023+，含 `ctex` / `xeCJK` / `listings`）：

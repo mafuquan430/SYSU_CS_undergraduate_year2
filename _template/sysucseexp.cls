@@ -99,8 +99,10 @@
       \makebox[\the\lablen][s]{\sysucse@label@author} & \sysucse@value@author \\ \cline{2-2}
       \makebox[\the\lablen][s]{\sysucse@label@major} & \sysucse@value@major \\ \cline{2-2}      
       \makebox[\the\lablen][s]{\sysucse@label@adviser} & \sysucse@value@adviser \\ \cline{2-2}
-      \makebox[\the\lablen][s]{\sysucse@label@labroom} & \sysucse@value@labroom \\ \cline{2-2}
-      \makebox[\the\lablen][s]{\sysucse@label@date} & {\sysucse@value@startdate---\sysucse@value@enddate} \\ \cline{2-2}
+      \ifx\sysucse@value@labroom\@empty\else
+        \makebox[\the\lablen][s]{\sysucse@label@labroom} & \sysucse@value@labroom \\ \cline{2-2}\fi
+      \ifx\sysucse@value@startdate\@empty\else
+        \makebox[\the\lablen][s]{\sysucse@label@date} & {\sysucse@value@startdate---\sysucse@value@enddate} \\ \cline{2-2}\fi
     \end{tabular}
   \end{center}
    \vfill
