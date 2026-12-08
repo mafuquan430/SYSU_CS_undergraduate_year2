@@ -1,0 +1,509 @@
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=4.46in]{figs/fig01}
+\end{figure}
+
+LAB1实验报告
+
+实验课程: 操作系统原理实验
+
+任课教师: 刘宁
+
+实验题目: 编译内核/利用已有内核
+
+专业名称: 计算机科学与技术
+
+学生姓名:
+
+学生学号:
+
+实验地点: 实验中心B202
+
+实验时间: 2025.2.26
+
+Section 1 实验概述
+
+\subsubsection{本实验需要熟悉现有Linux内核的编译过程和启动过程，并在编译内核的基础上构建简单应用并启动。同时，要利用精简的Busybox工具集构建简单的OS，熟悉现代操作系统的构建过程。此外，还需要熟悉编译环境、相关工具集，并能够实现内核远程调试。具体内容如下：}
+
+搭建OS内核开发环境包括：代码编辑环境、编译环境、运行环境、调试环境等。
+
+下载并编译i386（32位）内核，并利用qemu启动内核。
+
+熟悉制作initramfs的方法，并编写简单应用程序随内核启动运行。
+
+编译i386版本的Busybox，随内核启动，构建简单的OS。
+
+开启远程调试功能，进行调试跟踪代码运行。
+
+Section 2 预备知识与实验环境
+
+预备知识：Linux操作系统基础, 编译工具使用, C/C++编程基础, 调试工具使用 (qemu, gdb), 内核启动与初始化, 虚拟化技术基础等
+
+实验环境：
+
+虚拟机版本/处理器型号：VMware-Ubuntu22.04.5/i386（32位）
+
+代码编辑环境： 编辑器：VSCode               插件：C/C++插件，汇编插件
+
+代码编译工具： 编译器：gcc
+
+工具链：binutils、make、qemu、nasm 等
+
+调试工具：gdb
+
+重要三方库信息：libncurses5-dev：用于终端界面
+
+bison：用于编译器构建
+
+flex：词法分析工具
+
+libssl-dev：SSL支持库
+
+libc6-dev-i386：i386架构的C库开发工具 等
+
+Section 3 实验任务
+
+实验任务1：搭建OS内核开发环境包括：代码编辑环境、编译环境、运行环境、调试环境等。
+
+实验任务2：下载并编译i386（32位）内核，并利用qemu启动内核。
+
+实验任务3：制作initramfs的方法，编写简单应用程序随内核启动运行。
+
+实验任务4：编译i386版本的Busybox，随内核启动，构建简单的OS。
+
+实验任务5：开启远程调试功能，进行调试跟踪代码运行。
+
+Section 4 实验步骤与实验结果
+
+------------------------- 实验任务1 -------------------------
+
+任务要求：搭建一个完整的操作系统内核开发环境，包括以下几个方面：
+
+配置运行环境，包括虚拟机（如VirtualBox）和操作系统（如Ubuntu）。
+
+配置编译环境，安装编译工具（如GCC）以支持Linux内核的编译。
+
+配置代码编辑环境，如安装适合的代码编辑器（例如VSCode）。
+
+配置调试环境，安装调试工具（如QEMU和GDB）以支持内核调试。
+
+思路分析：
+
+虚拟机配置：使用VMwaare来创建Ubuntu虚拟机。
+
+操作系统设置：安装Ubuntu操作系统，配置适当的开发工具。需要注意版本选择，版本太高会出现不稳定或兼容问题，使用Ubuntu 18.04作为开发平台。
+
+编译环境配置：安装必要的编译工具（如GCC、Make）和调试工具（如QEMU和GDB）。确保系统中的环境变量正确配置。需要注意确定编译器安装以及版本，可以输入相关指令检查。
+
+调试工具配置：QEMU和GDB结合使用，QEMU作为虚拟机运行内核，而GDB负责远程调试。
+
+内核配置：选择合适的内核版本，配置内核的选项，确保启用调试功能，以便在调试过程中获取足够的调试信息。。
+
+实验步骤：
+
+安装并配置虚拟机环境：
+
+如果在非Linux环境下使用虚拟机，安装并配置 VirtualBox。
+
+在虚拟机上安装 Ubuntu 18.04，并更改下载源为清华镜像源，以提高下载速度：
+
+\subsection{sudo mv /etc/apt/sources.list /etc/apt/sources.list.backup}
+
+\subsection{sudo gedit /etc/apt/sources.list}
+
+\subsection{\# 粘贴清华源配置}
+
+\subsection{sudo apt update}
+
+配置代码编辑环境：
+
+安装 VSCode 编辑器，并安装相关插件（C/C++、汇编等）：
+
+\subsection{sudo apt install code}
+
+安装编译器和必需的开发工具：
+
+\subsection{sudo apt install binutils gcc qemu cmake libncurses5-dev bison flex libssl-dev libc6-dev-i386 gcc-multilib g++-multilib}
+
+\subsection{sudo apt install qemu gdb}
+
+实验结果展示：输入以下指令检查安装情况：
+
+\subsection{lsb\_release -a}
+
+\subsection{gcc -v}
+
+\subsection{make -v}
+
+\subsection{qemu-system-i386 --version}
+
+\subsection{gdb --version}
+
+\subsection{code --version}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig02}
+\end{figure}
+
+------------------------- 实验任务2 -------------------------
+
+任务要求：
+
+下载并编译i386（32位）内核。
+
+利用QEMU启动内核。
+
+配置内核的编译选项以支持调试功能。
+
+生成内核镜像文件 bzImage 和符号表 vmlinux。
+
+思路分析：
+
+下载内核：首先从Linux Kernel 官网下载合适的内核版本（例如 5.10）。
+
+解压并进入目录：解压下载的内核源代码并进入该目录。
+
+配置内核：使用 make i386\_defconfig 配置内核为32位版本，使用 make menuconfig 进行进一步的调试功能配置。
+
+编译内核：使用 make -j8 编译内核，生成所需的内核镜像和符号表。
+
+验证结果：检查生成的内核镜像文件 bzImage 和符号表文件 vmlinux
+
+实验步骤：
+
+创建并进入 lab1 目录：
+
+\subsection{mkdir \textasciitilde{}/lab1}
+
+\subsection{cd \textasciitilde{}/lab1}
+
+下载 Linux 内核源代码（版本5.10.19）：
+
+\subsection{wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.10.19.tar.xz}
+
+解压并进入内核目录：
+
+\subsection{xz -d linux-5.10.19.tar.xz}
+
+\subsection{tar -xvf linux-5.10.19.tar}
+
+\subsection{cd linux-5.10.19}
+
+配置内核为 i386 32 位版本：
+
+\subsection{make i386\_defconfig}
+
+打开内核配置菜单并启用调试信息：
+
+\subsection{make menuconfig}
+
+在图形界面中选择 Kernel hacking → Compile-time checks and compiler options，勾选 Compile the kernel with debug info。保存并退出配置界面。
+
+编译内核：
+
+\subsection{make -j8}
+
+检查生成的内核镜像和符号表：
+
+\subsection{ls}
+
+实验结果展示：通过执行前述代码，可得下图结果。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.81in]{figs/fig03}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.81in]{figs/fig04}
+\end{figure}
+
+上图说明内核编译已经完成并生成了可用的内核镜像文件以及符号表。
+
+------------------------- 实验任务3 -------------------------
+
+任务要求：
+
+使用 QEMU 启动已编译的内核并开启远程调试功能。
+
+使用 GDB 连接到 QEMU 进行调试。
+
+在 GDB 中设置断点，检查内核启动过程，并通过调试定位到内核问题（如 initrd\_load 错误）。
+
+思路分析：
+
+启动 QEMU：使用 qemu-system-i386 启动内核，并启用调试功能（-s -S），等待 GDB 的连接。
+
+GDB 调试：通过 GDB 连接到 QEMU，加载内核符号表，并设置调试断点（如在 start\_kernel 函数处）。
+
+调试过程：在调试过程中，检查内核启动时的调用堆栈，排除启动过程中出现的问题。Kernel panic 错误表明内核未能成功启动，通常是由于缺少 initrd 文件，导致无法加载 initramfs 文件系统。
+
+实验步骤：
+
+（1）进入实验目录：
+
+cd \textasciitilde{}/lab1
+
+（2）启动 QEMU： 使用以下命令启动 QEMU 并开启远程调试：
+
+\subsection{qemu-system-i386 -kernel linux-5.10.19/arch/x86/boot/bzImage -s -S -append "console=ttyS0" -nographic}
+
+此时 QEMU 不会输出信息，因为它在等待 GDB 输入。
+
+（3）启动 GDB： 在另一个终端中启动 GDB：
+
+gdb
+
+（4）加载符号表： 在 GDB 中加载内核符号表：
+
+\subsection{file linux-5.10.19/vmlinux}
+
+（5）连接到 QEMU： 在 GDB 中连接到 QEMU：
+
+\subsection{target remote:1234}
+
+\subsection{break start\_kernel}
+
+（6）继续执行： 输入以下命令继续执行内核：
+
+\subsection{c}
+
+实验结果展示：
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig05}
+\end{figure}
+
+调试输出： 当内核启动时，如果出现 Kernel panic 错误，GDB 会显示调用栈信息，定位到出错的位置（如 initrd\_load）。这表明系统未能加载 initramfs 文件，原因是没有指定 initrd 文件。
+
+实验注意：
+
+确保 QEMU 和 GDB 都在不同的终端中运行，且不要关闭 QEMU 所在的终端。
+
+在调试过程中，如果出现 Kernel panic 错误是正常结果，等待后续实验。
+
+------------------------- 实验任务4 -------------------------
+
+任务要求：
+
+创建一个简单的 initramfs，并在其中包含一个 "Hello World" 程序。
+
+使用 cpio 将程序打包成 initramfs 文件。
+
+使用 QEMU 启动内核，并加载该 initramfs。
+
+在启动过程中，通过 GDB 调试，验证 initramfs 中的程序是否能够成功执行，输出 "Hello World"。
+
+思路分析：
+
+创建 Hello World 程序：首先创建一个简单的 C 程序，通过 printf 输出 "Hello World"。
+
+编译为 32 位可执行文件：将程序编译为静态链接的 32 位可执行文件，确保它可以在 initramfs 中运行。
+
+打包 initramfs：使用 cpio 将编译好的可执行文件打包成 initramfs，以便内核启动时加载。
+
+启动内核：使用 QEMU 启动内核，并加载自定义的 initramfs 文件，确保系统能够在启动过程中执行该程序。
+
+实验步骤：
+
+（1）进入实验目录：
+
+\subsection{cd \textasciitilde{}/lab1}
+
+编写 Hello World 程序： 创建一个简单的 helloworld.c 文件，内容如下：
+
+\subsection{\#include <stdio.h>}
+
+\subsection{void main() \{}
+
+\subsection{printf("lab1: Hello World\textbackslash{}n");}
+
+\subsection{fflush(stdout);}
+
+\subsection{/* 让程序打印完后继续维持在用户态 */}
+
+\subsection{while(1);}
+
+\subsection{\}}
+
+（2）编译程序： 将 helloworld.c 编译为 32 位静态链接的可执行文件：
+
+\subsection{gcc -o helloworld -m32 -static helloworld.c}
+
+（3）打包 initramfs： 使用 cpio 将 helloworld 可执行文件打包成 initramfs 文件：
+
+\subsection{echo helloworld | cpio -o --format=newc > hwinitramfs}
+
+（4）启动内核并加载 initramfs： 使用 QEMU 启动内核并加载创建的 initramfs 文件：
+
+\subsection{qemu-system-i386 -kernel linux-5.10.19/arch/x86/boot/bzImage -initrd hwinitramfs -s -S -append "console=ttyS0 rdinit=helloworld" -nographic}
+
+（5）调试过程：
+
+启动 GDB，连接到 QEMU 进行远程调试。
+
+设置断点并继续执行，检查输出：
+
+\subsection{gdb}
+
+\subsection{(gdb) file linux-5.10.19/vmlinux}
+
+\subsection{(gdb) target remote:1234}
+
+\subsection{(gdb) break start\_kernel}
+
+\subsection{(gdb) c}
+
+验证输出： 在 GDB 调试过程中，验证是否在终端中成功输出：
+
+lab1: Hello World
+
+实验结果展示：通过执行前述指令，可得下图结果。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=6.00in]{figs/fig06}
+\end{figure}
+
+------------------------- 实验任务5 -------------------------
+
+任务要求：
+
+下载并编译 BusyBox 作为静态二进制文件。
+
+配置并生成 initramfs，其中包含 BusyBox 和一个简单的 init 程序。
+
+使用 QEMU 启动内核，并加载生成的 initramfs，在启动过程中执行 BusyBox。
+
+思路分析：
+
+下载并编译 BusyBox：首先下载 BusyBox 源代码，并通过 make 编译成静态二进制文件。
+
+配置 BusyBox：在编译前，需要设置编译选项，确保编译生成静态二进制文件，并为 i386 架构配置适当的编译标志。
+
+制作 initramfs：将编译好的 BusyBox 安装到指定目录，并创建一个简单的 init 脚本。然后将其打包成 initramfs 文件，供 QEMU 启动时使用。
+
+启动内核并加载 initramfs：通过 QEMU 启动内核，并加载刚刚制作的 initramfs 文件，确保内核可以正常加载 BusyBox 并执行初始化。
+
+实验步骤：
+
+（1）进入实验目录，下载并解压 BusyBox： 从课程网站下载 BusyBox 源代码并解压：
+
+\subsection{cd \textasciitilde{}/lab1}
+
+\subsection{tar -xf Busybox\_1\_33\_0.tar.gz}
+
+（2）编译 BusyBox： 配置并编译 BusyBox 为静态二进制文件：
+
+\subsection{make defconfig}
+
+\subsection{make menuconfig}
+
+（3）在菜单中，进入 Settings，选择 Build BusyBox as a static binary (no shared libs)，并在 Additional CFLAGS 和 Additional LDFLAGS 中设置为：
+
+Additional CFLAGS: -m32 -march=i386
+
+Additional LDFLAGS: -m32
+
+（4）保存并退出后，编译 BusyBox：
+
+\subsection{make -j8}
+
+\subsection{make install}
+
+（5）制作 initramfs： 将编译好的 BusyBox 文件复制到目标目录，并创建 initramfs：
+
+\subsection{mkdir -pv mybusybox/\{bin,sbin,etc,proc,sys,usr/\{bin,sbin\}\}}
+
+\subsection{cp -av busybox-1\_33\_0/\_install/* mybusybox/}
+
+（6）创建 init 脚本： 使用 gedit 创建一个简单的 init 脚本作为启动时执行的程序：
+
+\subsection{gedit mybusybox/init}
+
+脚本内容如下：
+
+\subsection{mount -t proc none /proc}
+
+\subsection{mount -t sysfs none /sys}
+
+\subsection{echo -e "\textbackslash{}nBoot took \$(cut -d' ' -f1 /proc/uptime) seconds\textbackslash{}n"}
+
+\subsection{exec /bin/sh}
+
+设置 init 脚本权限：
+
+\subsection{chmod u+x init}
+
+（7）打包 initramfs： 使用 cpio 将 BusyBox 和 init 脚本打包成 initramfs 文件：
+
+\subsection{find . -print0 | cpio --null -ov --format=newc | gzip -9 > \textasciitilde{}/lab1/initramfs-busybox-x86.cpio.gz}
+
+（8）启动内核并加载 initramfs： 使用 QEMU 启动内核并加载生成的 initramfs：
+
+\subsection{qemu-system-i386 -kernel linux-5.10.19/arch/x86/boot/bzImage -initrd initramfs-busybox-x86.cpio.gz -nographic -append "console=ttyS0"}
+
+（9）验证输出： 在 QEMU 启动过程中，使用 ls 等命令查看文件夹内容，验证 BusyBox 是否正常加载并执行：
+
+\subsection{ls}
+
+\subsection{pwd}
+
+\subsection{Echo”hello ,busybox”}
+
+实验结果展示：通过执行前述代码，可得下图结果。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.77in]{figs/fig07}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.77in]{figs/fig08}
+\end{figure}
+
+Section 5 实验回顾总结与心得体会
+
+（1）深入理解操作系统启动过程：通过编译内核和制作 initramfs，我对 Linux 系统的启动过程有了更清晰的认识。
+
+（2）调试技能的提升：使用 QEMU 和 GDB 进行远程调试，让我掌握了内核调试的技巧，能够分析和解决启动过程中的问题。
+
+（3）编译与配置能力：通过配置编译选项和调试环境，我熟悉了如何编译内核并解决相关配置问题，增强了系统定制能力。（4）附上具体遇到的问题
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig09}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig10}
+\end{figure}
+
+以上是由于ubuntu版本指令引起，更换合适指令即可以上是由于建虚拟机时内存分配不足引起，解决方法：1 重新安装2扩展，但是实践发现容易把系统原有的包搞掉，如下：
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=3.88in]{figs/fig11}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=3.88in]{figs/fig12}
+\end{figure}
+
+这时候需要重装图形界面及相关包（比较麻烦）。出现 Kernel panic 错误，GDB 会显示调用栈信息，定位到出错的位置（如 initrd\_load）。这表明系统未能加载 initramfs 文件，原因是没有指定 initrd 文件。
+
+Section 6 附录：参考资料清单1除了实验指导书，部分指令参考了chatgpt.
+
+2参考了csdn等相关文章
+
+\subsection{https://lists.busybox.net/pipermail/busybox-cvs/2024-January/041752.html}
+
+\subsection{https://blog.csdn.net/2202\_75820736/article/details/142054146    https://www.cnblogs.com/Jelline/articles/2063565.html}
+
+\subsection{https://blog.csdn.net/dyrlovewc/article/details/80817026}
