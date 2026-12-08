@@ -1,0 +1,47 @@
+1. 实验结果展示示例（可图可表可文字，尽量可视化）
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.77in]{figs/fig06}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.77in]{figs/fig07}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.77in]{figs/fig08}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.77in]{figs/fig09}
+\end{figure}
+
+2. 评测指标展示及分析（机器学习实验必须有此项，其它可分析运行时间等）
+
+可以看到实验1-3结果较为一致
+
+收敛的reward大小：实验的奖励值最终稳定在200。
+
+收敛所需的样本数量：实验在大约第20个批次后开始显著提高，并在第30个批次左右达到稳定状态。
+
+三次实验的奖励标准差：从标准差图表可以看出，实验2在中期有较大的波动，这可能表明算法在该阶段的稳定性稍差。实验1和实验3的标准差相对较小，表明算法在这些实验中的表现更为稳定。
+
+总体评估
+
+算法性能：所有实验的算法性能都很好，奖励值都达到了180以上。且达到了最大奖励200。
+
+收敛速度：所有实验都在大约30个批次后收敛，收敛速度较快。
+
+稳定性：实验1和实验3的表现更为稳定，实验2在中期虽然有较大的波动，但是从三次实验的奖励标准差来看，实验较为稳定
+
+\subsection{参考资料}
+
+1. 部分 debug ，代码优化建议参考了ai 大模型的建议。
+
+2. 阅读参考了以下文章：
+
+\subsection{深度强化学习——DQN算法原理-CSDN博客强化学习4：DQN 算法-CSDN博客通俗讲解深度强化学习经典算法——DQN\_dqn算法-CSDN博客}

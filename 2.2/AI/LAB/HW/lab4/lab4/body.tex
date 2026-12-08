@@ -1,0 +1,283 @@
+2. 评测指标展示及分析对比上述样例运行数据
+
+（1）曼哈顿距离通过计算每个数字到目标位置的横向和纵向步数之和，提供了更精确的代价估计，能有效引导搜索方向，显著减少A或IDA需要扩展的节点数，尤其适用于复杂状态的15-puzzle问题。相比之下，错位块函数仅统计位置错误的数字数量，虽然计算更快，但启发信息过于粗糙，常低估实际代价，导致搜索效率低下，仅在简单问题适用。（2）A算法通过优先队列动态选择最优节点，借助开放集和闭合集确保完备性和最优性，适合中等规模问题，但内存消耗较大（需存储所有待扩展节点）。IDA则以迭代加深方式逐步放宽深度限制，结合深度优先搜索和剪枝策略，仅维护当前路径，内存占用极低（O(d)），适合大规模或深度未知的问题，但可能因重复搜索牺牲部分时间效率。两者均依赖启发函数，但IDA在内存受限时更具优势，而A在解较浅时通常更快。
+
+四 参考资料（1）部分 debug，优化建议参考了 ai 大模型的建议。
+
+（2）阅读参考了以下文章：A*与IDA*算法在15-puzzle问题中的优化与比较-CSDN博客
+
+\subsection{15 Puzzle（15 数码，IDA* 及 N 数码的 有解无解的判读） - 代码先锋网题目二：遗传算法解决TSP}
+
+\subsection{实验题目}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.77in]{figs/fig23}
+\end{figure}
+
+\subsection{实验内容}
+
+算法原理
+
+1) 问题建模与表示
+
+每个城市用二维坐标(x,y)表示路径表示为一个城市的排列序列
+
+使用欧几里得距离计算城市间距离，并预先构建距离矩阵提高效率
+
+2)遗传算法框架
+
+初始化种群：
+
+随机生成多个可行解（路径）构成初始种群
+
+种群大小(pop\_size)影响搜索空间和计算效率
+
+适应度评估：
+
+计算每个个体的适应度值：采用倒数形式计算
+
+这种设计保证路径越短适应度越高，且避免负值
+
+选择操作：
+
+使用轮盘赌选择（比例选择）：每个个体被选中的概率与其适应度成正比
+
+交叉操作:采用顺序交叉(Order Crossover, OX)
+
+随机选择两个切割点，保留父代1的片段
+
+按父代2顺序填充剩余城市，保持排列有效性
+
+变异操作：用交换变异：以mutation\_rate概率随机交换路径中两个城市位置
+
+引入随机扰动，维持种群多样性
+
+精英保留策略：每代保留最优的elitism\_ratio比例个体
+
+防止优秀解在进化过程中丢失
+
+终止条件：
+
+达到最大迭代次数(num\_generations)
+
+(也可设置收敛条件,如适应度不再提升）
+
+关键代码展示
+
+所需模块
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig24}
+\end{figure}
+
+核心算法函数，具体代码过长，见文件tsp.pyclass TSPSolver:
+
+def \_\_init\_\_(self, cities):
+
+\# 初始化城市数据和距离矩阵
+
+def \_create\_distance\_matrix(self):
+
+\# 构建距离矩阵
+
+def \_initialize\_population(self, pop\_size):
+
+\# 初始化种群
+
+def \_calculate\_fitness(self, individual):
+
+\# 计算适应度
+
+def \_roulette\_wheel\_selection(self, population, fitness\_values, num\_parents):
+
+\# 轮盘赌选择
+
+def \_order\_crossover(self, parent1, parent2):
+
+\# 顺序交叉
+
+def \_swap\_mutation(self, individual, mutation\_rate):
+
+\# 交换变异
+
+def solve(self, params):
+
+\# 主求解流程
+
+def visualize(self, route, history, title=None, result\_dir=None):
+
+\# 结果可视化
+
+创新点\&优化
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=4.49in]{figs/fig25}
+\end{figure}
+
+可视化
+
+多次运行统计稳定性指标（均值、标准差）
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.75in]{figs/fig26}
+\end{figure}
+
+CSV结果导出
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.77in]{figs/fig27}
+\end{figure}
+
+\subsection{实验结果及分析}
+
+实验结果展示示例每个样例进行以下三个参数的运行，每个参数运行三次，取平均值。pop\_size=50, generations=300, mutation\_rate=0.01, elitism\_ratio=0.1pop\_size=100, generations=500, mutation\_rate=0.02, elitism\_ratio=0.1
+
+pop\_size=150, generations=800, mutation\_rate=0.05, elitism\_ratio=0.2
+
+样例一：吉布提pop\_size=50, generations=300, mutation\_rate=0.01, elitism\_ratio=0.1
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig28}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig29}
+\end{figure}
+
+pop\_size=100, generations=500, mutation\_rate=0.02, elitism\_ratio=0.1
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig30}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig31}
+\end{figure}
+
+pop\_size=150, generations=800, mutation\_rate=0.05, elitism\_ratio=0.2
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig32}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig33}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig34}
+\end{figure}
+
+样例二：西撒哈拉
+
+pop\_size=50, generations=300, mutation\_rate=0.01, elitism\_ratio=0.1
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=4.30in]{figs/fig35}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=4.30in]{figs/fig36}
+\end{figure}
+
+pop\_size=100, generations=500, mutation\_rate=0.02, elitism\_ratio=0.1
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.77in]{figs/fig37}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig38}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=4.91in]{figs/fig39}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=4.91in]{figs/fig40}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=4.91in]{figs/fig41}
+\end{figure}
+
+pop\_size=150, generations=800, mutation\_rate=0.05, elitism\_ratio=0.2样例三：卡塔尔
+
+pop\_size=50, generations=300, mutation\_rate=0.01, elitism\_ratio=0.1
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.77in]{figs/fig42}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig43}
+\end{figure}
+
+pop\_size=100, generations=500, mutation\_rate=0.02, elitism\_ratio=0.1
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig44}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig45}
+\end{figure}
+
+pop\_size=150, generations=800, mutation\_rate=0.05, elitism\_ratio=0.2
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.77in]{figs/fig46}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.77in]{figs/fig47}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.76in]{figs/fig48}
+\end{figure}
+
+2. 评测从以上结果可知pop\_size=50, generations=300, mutation\_rate=0.01, elitism\_ratio=0.1pop\_size=100, generations=500, mutation\_rate=0.02, elitism\_ratio=0.1
+
+pop\_size=150, generations=800, mutation\_rate=0.05, elitism\_ratio=0.2
+
+从上到下收敛速度：越来越慢慢
+
+解的质量：越来越接近最优解
+
+计算时间：越来越长
+
+\subsection{参考资料}
+
+（1）部分 debug，优化建议参考了 ai 大模型的建议。
+
+（2）阅读参考了以下文章：
+
+TSP优化：遗传算法实战教程-CSDN博客基于遗传算法的TSP问题优化（超详细）-CSDN博客遗传算法（GA）：C++实现TSP问题 - 知乎
