@@ -1,89 +1,38 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{indentfirst}        % 首段缩进
-\setlength{\parindent}{2em}     % 缩进2字符
-\usepackage{zhnumber}           % 中文编号
-\usepackage[dvipsnames]{xcolor}
+\sysucseset{
+  college = {计算机学院},
+  projname = {软件工程课程项目},
+  title = {LifeMaster软件开发文档},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {软件工程},
+  adviser = {郑贵锋},
+  startdate = {2025年3月1日},
+  enddate = {2025年7月6日},
+  labroom = {计算机学院}
+}
+
 \usepackage{array}              % 表格增强
 \usepackage{tabularx}           % 自适应表格
 
-\newcommand{\college}{中山大学计算机学院}
-\newcommand{\projname}{软件工程课程项目}
-\newcommand{\reporttitle}{LifeMaster软件开发文档}
-\newcommand{\stuno}{项目团队}
-\newcommand{\authorname}{刘昊、彭怡萱、马福泉、林炜东、刘贤彬、刘明宇}
-\newcommand{\major}{软件工程}
-\newcommand{\adviser}{郑贵锋}
-\newcommand{\startdate}{2025年3月1日}
-\newcommand{\labenddate}{2025年7月6日}
-\newcommand{\labroom}{计算机学院}
-
-\pagestyle{fancy} % 使用 fancyhdr 风格
-\fancyhf{}      % 清空默认的页眉页脚
-
 % 设置页眉
-\fancyhead[L]{\kaishu \projname}      % 左侧页眉显示项目名称
-\fancyhead[C]{\kaishu \reporttitle}    % 中间页眉显示报告标题
-\fancyhead[R]{\kaishu 项目团队} % 右侧页眉显示项目团队
 
 % 设置页脚
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页} % 中间页脚显示页码
 
 % 去除页眉页脚与正文之间的分隔线
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
+
 % 封面
-\begin{titlepage}
-    \centering
-    
 
-    \includegraphics[width=12cm]{img/SYSULogo.png}
-
-    \vspace{1em}
-    {\Large \college \par}
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    
-
-      {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{项目名称}:\underline{\makebox[15em][c]{\kaishu LifeMaster}}\\[1em]
-    \makebox[5em][s]{组员姓名}:\underline{\makebox[15em][c]{\kaishu 刘昊、彭怡萱、马福泉}}\\[0.5em]
-    \makebox[5em][s]{}:\underline{\makebox[15em][c]{\kaishu 林炜东、刘贤彬、刘明宇}}\\[1em]
-    \makebox[5em][s]{课程}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{课程教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{学院}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % 目录
-\tableofcontents
-\newpage
 
 \section{项目概述}
 
@@ -367,11 +316,11 @@ API文档详见：\url{https://kdocs.cn/l/ce088HbETBdM}
 \hline
 \textbf{任务项} & \textbf{负责人} & \textbf{完成标志} \\
 \hline
-前端页面开发 & 彭怡萱、刘昊 & 页面交互demo验收 \\
+前端页面开发 & 彭怡萱、（已隐去） & 页面交互demo验收 \\
 \hline
 后端接口开发 & 刘贤彬、刘明宇 & 接口文档与自测报告 \\
 \hline
-数据库设计 & 马福泉、林炜东 & 数据库设计文档 \\
+数据库设计 & （已隐去）、林炜东 & 数据库设计文档 \\
 \hline
 \end{tabular}
 \caption{人员分工表}

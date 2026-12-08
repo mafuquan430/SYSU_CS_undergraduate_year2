@@ -1,21 +1,20 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{listings}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{indentfirst}
-\usepackage{amsmath}
-\setlength{\parindent}{2em}
-
-\title{信号与系统实验报告}
-\date{}
+\sysucseset{
+  college = {计算机学院},
+  projname = {lab},
+  title = {信号与系统实验报告},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术}
+}
 
 \begin{document}
 
-\maketitle
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
 
 \section{实验题目}
 % 在这里填写实验题目
@@ -315,4 +314,5 @@ g(t) = \sum_{n=-\infty}^{\infty} G[n]e^{jn\omega_0t}
     \item 三角波函数的傅里叶级数收敛速度较快，且不存在吉布斯现象，这使得其在实际应用中更具优势
     \item 通过对比两种信号的傅里叶级数收敛特性，进一步理解了信号的连续性和光滑性对频谱特性的影响
 \end{itemize}
+
 \end{document}

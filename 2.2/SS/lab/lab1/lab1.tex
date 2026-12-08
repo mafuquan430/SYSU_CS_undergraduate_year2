@@ -1,26 +1,28 @@
-\documentclass[a4paper,12pt]{article}
+\documentclass{sysucseexp}
+
+\sysucseset{
+  college = {计算机学院},
+  projname = {lab},
+  title = {实验一：信号的产生与表示},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术}
+}
 
 % 基础数学支持
 \usepackage{amsmath,amssymb,amsthm}
 
 % 页面设置
-\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
 
 % 图形支持
-\usepackage{graphicx}
-\graphicspath{{../img/}}  % 确保图片目录正确
-\usepackage{booktabs}
-\usepackage{xcolor}
-\usepackage{float}  % 添加float包以支持H选项
+\graphicspath{{./img/}}  % 确保图片目录正确
 
 % 页眉页脚
-\usepackage{fancyhdr}
 
 % 标题格式
 \usepackage{titlesec}
 
 % 段落首行缩进
-\usepackage{indentfirst}
 
 % 数学工具扩展
 \usepackage{mathtools}
@@ -32,13 +34,6 @@
 \setCJKmainfont[BoldFont={SimHei}]{SimSun}
 
 % 页面设置
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[C]{实验一：信号的产生与表示}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-\setlength{\headheight}{14.5pt}
 
 % 标题格式设置
 \titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
@@ -47,10 +42,13 @@
 % 定义环境
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命题}
-\title{实验一：信号的产生与表示}
 
 \begin{document}
-\maketitle
+
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
 
 \section{实验题目}
 \begin{figure}[H]
@@ -106,7 +104,7 @@ f(t) = \left(1 + \frac{t}{3}\right) \cdot \left(u(t+3) - u(t-1)\right)
 \end{itemize}
 
 源代码分析：
-\begin{verbatim}
+\begin{lstlisting}
 # 定义单位阶跃函数
 def u(t):
     return np.where(t >= 0, 1, 0)  # t>=0时为1，否则为0
@@ -133,7 +131,7 @@ def negative_f(t):
 
 def f_t_times_sin(omega, t):
     return f(t) * np.sin(omega * t)  # 与正弦函数相乘
-\end{verbatim}
+\end{lstlisting}
 
 具体实现见 \texttt{task1\_week1.py}。
 
@@ -163,7 +161,7 @@ def f_t_times_sin(omega, t):
 \end{itemize}
 
 源代码分析：
-\begin{verbatim}
+\begin{lstlisting}
 # 设置采样率
 sampling_rate = 8000
 
@@ -180,7 +178,7 @@ fig, axs = plt.subplots(2, 1, figsize=(10, 10))
 axs[0].plot(t, f1, label='f1(t) = sin(2π × 440t)')
 axs[0].plot(t, f3, label='f3(t) = exp(-10t) sin(2π × 440t)')
 # ...设置图表属性...
-\end{verbatim}
+\end{lstlisting}
 
 具体实现见 \texttt{task2\_week1.py}。
 
@@ -200,7 +198,7 @@ axs[0].plot(t, f3, label='f3(t) = exp(-10t) sin(2π × 440t)')
 \end{itemize}
 
 源代码分析：
-\begin{verbatim}
+\begin{lstlisting}
 # 设置采样率和时间范围
 sampling_rate = 8000
 t = np.linspace(0, 6, sampling_rate * 6, endpoint=False)
@@ -224,7 +222,7 @@ for i, F in enumerate(Frequencies):
     play_signal(signal)
     if i < len(Frequencies) - 1:
         sd.sleep(1000)  # 等待1秒
-\end{verbatim}
+\end{lstlisting}
 
 具体实现见 \texttt{task3\_week1.py}。通过这种方法，我们能够合成不同音调的声音，并通过声卡播放出来。
 
@@ -249,7 +247,7 @@ for i, F in enumerate(Frequencies):
 \end{itemize}
 
 源代码分析：
-\begin{verbatim}
+\begin{lstlisting}
 # 设置图像大小
 rows, cols = 200, 200
 
@@ -271,7 +269,7 @@ for i in range(rows):
     for j in range(cols):
         # 灰度值同时受行索引i和列索引j的正弦变化影响
         img_both[i, j] = 255 - (255 * (1 + np.sin(np.pi * i / rows) * np.sin(np.pi * j / cols))).astype(np.uint8)
-\end{verbatim}
+\end{lstlisting}
 
 具体实现见 \texttt{task4\_week1.py}。通过这种方法，我们能够创建具有特定灰度变化模式的图像，直观地展示信号在二维空间的分布特性。
 
@@ -302,6 +300,5 @@ for i in range(rows):
     \includegraphics[width=0.8\textwidth]{task4img.png} % 确保图片文件存在
     \caption{灰度图像}
 \end{figure}
-
 
 \end{document}

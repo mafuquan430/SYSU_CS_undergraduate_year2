@@ -1,90 +1,38 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{indentfirst}        % 首段缩进
-\setlength{\parindent}{2em}     % 缩进2字符
-\usepackage{zhnumber}           % 中文编号
-\usepackage[dvipsnames]{xcolor}
+\sysucseset{
+  college = {计算机学院},
+  projname = {软件工程课程项目},
+  title = {LifeMaster需求分析报告},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {软件工程},
+  adviser = {郑贵锋},
+  startdate = {2025年3月1日},
+  enddate = {2025年7月6日},
+  labroom = {计算机学院}
+}
+
 \usepackage{array}              % 表格增强
 \usepackage{tabularx}           % 自适应表格
-\usepackage{multirow}           % 多行合并
-
-\newcommand{\college}{中山大学计算机学院}
-\newcommand{\projname}{软件工程课程项目}
-\newcommand{\reporttitle}{LifeMaster需求分析报告}
-\newcommand{\stuno}{项目团队}
-\newcommand{\authorname}{刘昊、彭怡萱、马福泉、林炜东、刘贤彬、刘明宇}
-\newcommand{\major}{软件工程}
-\newcommand{\adviser}{郑贵锋}
-\newcommand{\startdate}{2025年3月1日}
-\newcommand{\labenddate}{2025年7月6日}
-\newcommand{\labroom}{计算机学院}
-
-\pagestyle{fancy} % 使用 fancyhdr 风格
-\fancyhf{}      % 清空默认的页眉页脚
 
 % 设置页眉
-\fancyhead[L]{\kaishu \projname}      % 左侧页眉显示项目名称
-\fancyhead[C]{\kaishu \reporttitle}    % 中间页眉显示报告标题
-\fancyhead[R]{\kaishu 项目团队} % 右侧页眉显示项目团队
 
 % 设置页脚
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页} % 中间页脚显示页码
 
 % 去除页眉页脚与正文之间的分隔线
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
+
 % 封面
-\begin{titlepage}
-    \centering
-    
 
-    \includegraphics[width=12cm]{img/SYSULogo.png}
-
-    \vspace{1em}
-    {\Large \college \par}
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    
-
-      {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{项目名称}:\underline{\makebox[15em][c]{\kaishu LifeMaster}}\\[1em]
-    \makebox[5em][s]{组员姓名}:\underline{\makebox[15em][c]{\kaishu 刘昊、彭怡萱、马福泉}}\\[0.5em]
-    \makebox[5em][s]{}:\underline{\makebox[15em][c]{\kaishu 林炜东、刘贤彬、刘明宇}}\\[1em]
-    \makebox[5em][s]{课程}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{课程教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{学院}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % 目录
-\tableofcontents
-\newpage
 
 \section{项目目标与愿景}
 
@@ -626,131 +574,5 @@ LifeMaster致力于为用户提供一站式的生活管理解决方案，解决�
 \end{enumerate}
 
 本需求分析报告将作为项目开发的重要指导文档，确保团队对项目目标和要求有清晰统一的认识，为项目的成功实施奠定坚实基础。
-
-\end{document}
-
-\subsection{功能验收标准}
-
-\subsubsection{核心功能验收}
-
-\begin{table}[H]
-\centering
-\begin{tabular}{|l|l|l|}
-\hline
-\textbf{功能模块} & \textbf{验收标准} & \textbf{测试方法} \\
-\hline
-\multirow{3}{*}{用户管理} & 用户注册成功率$\geq$95\% & 100个测试用例注册 \\
-& 登录响应时间$\leq$2秒 & 压力测试验证 \\
-& 密码安全策略正确执行 & 安全测试验证 \\
-\hline
-\multirow{3}{*}{手账管理} & 支持所有规定的富文本格式 & 功能测试验证 \\
-& 图片上传成功率$\geq$98\% & 批量上传测试 \\
-& 自动保存功能正常工作 & 异常中断测试 \\
-\hline
-\multirow{3}{*}{任务管理} & 任务CRUD操作100\%成功 & 完整业务流程测试 \\
-& 提醒通知准确及时 & 时间精度测试 \\
-& 状态转换逻辑正确 & 状态机测试 \\
-\hline
-\multirow{3}{*}{财务管理} & 金额计算精度100\%准确 & 精度测试验证 \\
-& 报表生成时间$\leq$5秒 & 性能测试验证 \\
-& 数据导入导出功能正常 & 兼容性测试 \\
-\hline
-\end{tabular}
-\caption{核心功能验收标准}
-\end{table}
-
-\subsection{性能验收标准}
-
-\subsubsection{响应时间验收}
-
-\begin{itemize}
-    \item \textbf{页面加载}：90\%的页面加载时间在3秒以内
-    \item \textbf{数据查询}：95\%的查询操作在1秒内完成
-    \item \textbf{文件上传}：5MB文件上传在15秒内完成
-    \item \textbf{报表生成}：财务报表生成在5秒内完成
-\end{itemize}
-
-\subsubsection{并发性能验收}
-
-\begin{itemize}
-    \item \textbf{并发用户}：支持1000并发用户同时在线，系统响应正常
-    \item \textbf{数据库连接}：数据库连接池配置合理，无连接泄漏
-    \item \textbf{内存使用}：系统内存使用率在高负载下不超过80\%
-    \item \textbf{CPU使用}：CPU使用率在正常负载下不超过70\%
-\end{itemize}
-
-\subsection{安全验收标准}
-
-\subsubsection{安全功能验收}
-
-\begin{itemize}
-    \item \textbf{身份认证}：通过安全认证测试，无绕过漏洞
-    \item \textbf{数据加密}：敏感数据传输和存储加密有效
-    \item \textbf{权限控制}：用户权限隔离测试100\%通过
-    \item \textbf{SQL注入}：通过SQL注入攻击测试，无安全漏洞
-\end{itemize}
-
-\subsection{用户体验验收标准}
-
-\subsubsection{易用性验收}
-
-\begin{itemize}
-    \item \textbf{学习成本}：新用户5分钟内能完成基本操作
-    \item \textbf{操作效率}：常用功能3次点击内可达成
-    \item \textbf{错误处理}：用户操作错误有明确提示和恢复指导
-    \item \textbf{界面一致性}：界面设计风格统一，用户体验连贯
-\end{itemize}
-
-\section{风险分析}
-
-\subsection{技术风险}
-
-\subsubsection{开发技术风险}
-
-\begin{table}[H]
-\centering
-\begin{tabular}{|l|l|l|l|}
-\hline
-\textbf{风险项} & \textbf{概率} & \textbf{影响} & \textbf{应对措施} \\
-\hline
-技术栈学习曲线陡峭 & 中 & 高 & 提前技术培训，设置学习缓冲期 \\
-\hline
-数据库性能瓶颈 & 中 & 中 & 数据库优化，索引设计，缓存策略 \\
-\hline
-前后端集成困难 & 低 & 中 & 及早接口设计，增量集成测试 \\
-\hline
-第三方依赖风险 & 低 & 高 & 选择稳定的开源组件，准备备选方案 \\
-\hline
-\end{tabular}
-\caption{技术风险分析}
-\end{table}
-
-\subsection{项目风险}
-
-\subsubsection{进度风险}
-
-\begin{itemize}
-    \item \textbf{需求变更风险}：需求理解偏差导致返工
-    \item \textbf{人员变动风险}：关键开发人员离开影响进度
-    \item \textbf{技术难度风险}：技术实现复杂度超出预期
-    \item \textbf{测试风险}：测试发现重大缺陷需要大量修复时间
-\end{itemize}
-
-\subsection{业务风险}
-
-\subsubsection{用户接受度风险}
-
-\begin{itemize}
-    \item \textbf{市场竞争}：同类产品竞争激烈，用户选择多样
-    \item \textbf{用户习惯}：用户现有使用习惯难以改变
-    \item \textbf{功能匹配度}：产品功能与用户实际需求不匹配
-    \item \textbf{学习成本}：产品使用门槛过高影响用户接受度
-\end{itemize}
-
-\section{总结}
-
-\subsection{需求分析总结}
-
-本需求分析报告通过深入的用户研究和市场分析，明确了LifeMaster生活管理应用的核心价值定位和功能范围。项目旨在为用户提供一站式的生活管理解决方案，涵盖手账记录、任务管理、财务管理等核心功能，并通过小组协作和社区分享增强用户粘性。
 
 \end{document}

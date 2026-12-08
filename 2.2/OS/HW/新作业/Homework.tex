@@ -1,26 +1,25 @@
-\documentclass[UTF8]{ctexart}
-\usepackage{ctex}
-\usepackage{amssymb}
-\usepackage{amsmath}
-\usepackage{multirow,booktabs}
+\documentclass{sysucseexp}
+
+\sysucseset{
+  college = {计算机学院},
+  projname = {HW},
+  title = {操作系统原理第X章作业},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术}
+}
+
 \usepackage{subfigure}
-\usepackage{graphicx}
-\usepackage{bbding,enumerate}
+\usepackage{bbding}
 \usepackage{gensymb}
 \usepackage{bm}
-\usepackage{indentfirst} 
-\usepackage{float}
 \usepackage{fontspec}
-\usepackage[table,xcdraw]{xcolor}
 \setmainfont{Times New Roman}
-\usepackage[a4paper,left=2cm,right=2cm,top=2cm]{geometry}
-
-\ctexset{section = { format={\zihao{4} \bfseries } } }
-\title{操作系统原理第X章作业}
-\author{姓名: 叶文洁 \quad 学号：21307443 \quad 截止日期：2023年3月X日}
 
 \begin{document}
-\maketitle
+
+\makecover
+\pagestyle{main}
 
 \noindent \textbf{Question 1:}\quad What are some advantages of peer-to-peer systems over client-server
 systems? \\
@@ -37,13 +36,13 @@ bandwidth that is available to a single server.\\
 \noindent \textbf{Answer 2：} 处理器可以跟踪与每个进程相关联的位置，并限制对程序范围之外的位置的访问。关于程序内存范围的信息可以通过使用基本寄存器和限制寄存器以及通过对每个内存访问执行检查来进行维护。\\
 
 \noindent \textbf{Question 3:}\quad 哪种网络配置最适合以下环境？选择局域网(LAN)或广域网(WAN)。
-\begin{enumerate}[(a)]
+\begin{enumerate}[label=(\alph*)]
     \item 校园学生专用网络
     \item 覆盖广州市内所有大学校园的网络
     \item 一个社区
 \end{enumerate}
 \noindent \textbf{Answer 3：} 
-\begin{enumerate}[(a)]
+\begin{enumerate}[label=(\alph*)]
     \item LAN 
     \item WAN
     \item LAN or WAN

@@ -81,8 +81,8 @@ YatToDo提供了多种配置选项，可以通过程序界面的"设置"菜单�
 
 ## 作者
 
-马福泉
+（已隐去）
 
 ## 联系方式
 
-[邮箱：mafq5@mail2.sysu.edu.cn]
+[邮箱：example@example.com]

@@ -1,45 +1,23 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{amsmath} % Ensure amsmath package is included to support mathematical formulas
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{indentfirst}        % First paragraph indentation
-\setlength{\parindent}{2em}     % Indent 2 characters
-\usepackage{zhnumber}           % Chinese numbering
-\usepackage[dvipsnames]{xcolor}
+\sysucseset{
+  college = {计算机学院},
+  projname = {软件工程},
+  title = {Python开源项目分析与CASE工具应用实践},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {郑贵锋}
+}
 
 %\newcommand{\college}{School of Computer Science, Sun Yat-sen University}
-\newcommand{\projname}{软件工程}
 \newcommand{\reporttitle}{Python开源项目分析与CASE工具应用实践} % Update report title
-\newcommand{\stuno}{23336179}
-\newcommand{\authorname}{马福泉}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{郑贵锋}
-\newcommand{\labdate}{2025年6月}
-
-\pagestyle{fancy} % Use fancyhdr style
-\fancyhf{}      % Clear default headers and footers
 
 % Set headers
-\fancyhead[L]{\kaishu \projname}      % Left header shows project name
-\fancyhead[C]{\kaishu \reporttitle}    % Center header shows report title (automatically uses updated title)
-\fancyhead[R]{\kaishu \authorname} % Right header shows author name
 
 % Set footers
-\fancyfoot[C]{第 \thepage 页，共 17页} % Dynamic total pages
 
 % Remove separator lines between headers/footers and content
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 % Set document background color
 \definecolor{mybgcolor}{RGB}{0, 0, 0} % Define background color
@@ -73,28 +51,13 @@
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
+
 % Cover page
-\begin{titlepage}
-    \centering
-    \includegraphics[width=10cm]{img/SYSULogo.png}
-    \vspace{1em}
-    %{\Large \college \par}
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-    {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par} % Cover title will also be automatically updated
-    \vspace*{\fill}
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{学号}:\underline{\makebox[15em][c]{\kaishu \stuno}}\\[1em]
-    \makebox[5em][s]{姓名}:\underline{\makebox[15em][c]{\kaishu \authorname}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{任课教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{日期}:\underline{\makebox[15em][c]{\kaishu \labdate}}\\[1em]
-    }
-    \end{center}
-    \vspace*{\fill}
-\end{titlepage}
+
 
 \begin{abstract}
 本实践基于Snake Game和Todo App两个Python项目，深入探讨了CASE工具在软件工程实践中的应用。通过对这两个项目的深度代码分析，运用PlantUML、Pyreverse等CASE工具生成了完整的UML图表集，包括用例图、类图、时序图、状态图和活动图。实践过程涵盖了从环境搭建、代码分析到UML建模的完整流程，展示了现代软件工程中CASE工具的有效使用方法。通过对比分析游戏类应用和数据管理应用的不同设计模式，加深了对软件架构设计的理解。

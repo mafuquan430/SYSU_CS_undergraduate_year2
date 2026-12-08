@@ -1,27 +1,28 @@
-\documentclass[a4paper,12pt]{article}
+\documentclass{sysucseexp}
+
+\sysucseset{
+  college = {计算机学院},
+  projname = {lab},
+  title = {实验三：连续系统的响应},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术}
+}
 
 % 基础数学支持
 \usepackage{amsmath,amssymb,amsthm}
 
 % 页面设置
-\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
 
 % 图形支持
-\usepackage{graphicx}
-\graphicspath{{../img/}}  % 明确指定图片目录位置
-\usepackage{booktabs}
-\usepackage{xcolor}
-
-
+\graphicspath{{./img/}}  % 明确指定图片目录位置
 
 % 页眉页脚
-\usepackage{fancyhdr}
 
 % 标题格式
 \usepackage{titlesec}
 
 % 段落首行缩进
-\usepackage{indentfirst}
 
 % 数学工具扩展
 \usepackage{mathtools}
@@ -33,13 +34,6 @@
 \setCJKmainfont[BoldFont={SimHei}]{SimSun}  % 注释掉复杂的字体设置
 
 % 页面设置
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[C]{实验三：连续系统的响应}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-\setlength{\headheight}{14.5pt}
 
 % 标题格式设置
 \titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
@@ -49,17 +43,17 @@
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命题}
 
-\title{实验三：连续系统的响应}
-
-\date{\today}
-
 \begin{document}
-\maketitle
+
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
 
 \section{问题描述}
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{qu.jpg}
+    \includegraphics[width=0.7\textwidth]{img/qu.png}
     \caption{二阶电路系统}
     \label{fig:circuit}
 \end{figure}
@@ -184,7 +178,7 @@ H(s) = \frac{1}{LCs^2 + LGs + 1}
 其中分子系数为 $\text{num} = [1]$，分母系数为 $\text{den} = [LC, LG, 1]$。
 
 在Python中，我们可以使用以下代码计算系统响应：
-\begin{verbatim}
+\begin{lstlisting}
 from scipy.signal import lti, impulse, step
 
 # 创建LTI系统
@@ -199,7 +193,7 @@ t_step, g = step(sys, T=t)
 # t_step: 计算得到的时间点数组
 # g: 对应时间点的阶跃响应值
 # T=t 参数指定了计算响应的时间范围
-\end{verbatim}
+\end{lstlisting}
 
 这种方法简洁高效，避免了复杂的数学推导，直接利用数值计算得到系统响应。impulse和step函数分别计算系统的单位冲激响应和单位阶跃响应，返回值中第一个是时间轴，第二个是对应的响应值。参数`T=t`指定了希望计算响应的时间点，如不提供，函数会自动选择合适的时间范围。
 
@@ -208,14 +202,14 @@ t_step, g = step(sys, T=t)
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{deta.jpg}
+    \includegraphics[width=0.7\textwidth]{img/deta.png}
     \caption{单位冲激响应代码}
 
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{step.jpg}
+    \includegraphics[width=0.7\textwidth]{img/step.png}
     \caption{单位阶跃响应代码}
 
 \end{figure}
@@ -363,18 +357,18 @@ H_C(j\omega) = \frac{0.25}{-\omega^2 + j\omega + 0.25} = \frac{0.25}{(0.25-\omeg
 \angle H_C(j\omega) = -\arctan\frac{\omega}{0.25-\omega^2}
 \end{equation}
 
-\begin{verbatim}
+\begin{lstlisting}
 sys.bode(omega) 是 scipy.signal.lti 对象的一个方法，用于计算系统的伯德图（Bode Plot）。我们可以使用bode函数来直接求相位
 （实际上也可以把频率直接作为自变量传入一个写好的系统频率响应函数中） 
 w：频率向量（单位通常是弧度/秒）。
 mag：幅值（单位通常是分贝，dB）。
 phase：相位（单位通常是度）。
-\end{verbatim}
+\end{lstlisting}
 
 代码和输出结果如下：
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{22.jpg}
+    \includegraphics[width=0.7\textwidth]{img/22.png}
     \caption{系统频率响应函数代码}
 
 \end{figure}
@@ -383,7 +377,7 @@ phase：相位（单位通常是度）。
 \subsection{波特图分析}
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{2.jpg}
+    \includegraphics[width=0.8\textwidth]{img/2.png}
     \caption{系统的幅度频率响应波特图}
     \label{fig:bode_plot}
 \end{figure}
@@ -477,6 +471,5 @@ phase：相位（单位通常是度）。
     \item 临界阻尼系统（情况C）表现为平滑的低通特性，响应最快达到稳态。
 \end{itemize}
 这些分析结果对于理解系统的动态行为和设计满足特定性能要求的电路系统具有重要意义。
-
 
 \end{document}

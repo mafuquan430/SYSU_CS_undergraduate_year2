@@ -1,86 +1,38 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{indentfirst}        % 首段缩进
-\setlength{\parindent}{2em}     % 缩进2字符
-\usepackage{zhnumber}           % 中文编号
-\usepackage[dvipsnames]{xcolor}
+\sysucseset{
+  college = {计算机学院},
+  projname = {软件工程课程项目},
+  title = {LifeMaster软件开发项目团队报告},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {软件工程},
+  adviser = {郑贵锋},
+  startdate = {2025年3月1日},
+  enddate = {2025年7月6日},
+  labroom = {计算机学院}
+}
+
 \usepackage{array}              % 表格增强
 \usepackage{tabularx}           % 自适应表格
-\usepackage{multirow}           % 多行合并
-
-\newcommand{\college}{中山大学计算机学院}
-\newcommand{\projname}{软件工程课程项目}
-\newcommand{\reporttitle}{LifeMaster软件开发项目团队报告}
-\newcommand{\stuno}{项目团队}
-\newcommand{\authorname}{刘昊、彭怡萱、马福泉、林炜东、刘贤彬、刘明宇}
-\newcommand{\major}{软件工程}
-\newcommand{\adviser}{郑贵锋}
-\newcommand{\startdate}{2025年3月1日}
-\newcommand{\labenddate}{2025年7月6日}
-\newcommand{\labroom}{计算机学院}
-
-\pagestyle{fancy} % 使用 fancyhdr 风格
-\fancyhf{}      % 清空默认的页眉页脚
 
 % 设置页眉
-\fancyhead[L]{\kaishu \projname}      % 左侧页眉显示项目名称
-\fancyhead[C]{\kaishu \reporttitle}    % 中间页眉显示报告标题
-\fancyhead[R]{\kaishu 项目团队} % 右侧页眉显示项目团队
 
 % 设置页脚
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页} % 中间页脚显示页码
 
 % 去除页眉页脚与正文之间的分隔线
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
+
 % 封面
-\begin{titlepage}
-    \centering
-    
-    \includegraphics[width=12cm]{img/SYSULogo.png}
 
-    \vspace{1em}
-    {\Large \college \par}
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{项目名称}:\underline{\makebox[15em][c]{\kaishu LifeMaster}}\\[1em]
-    \makebox[5em][s]{组员姓名}:\underline{\makebox[15em][c]{\kaishu 刘昊、彭怡萱、马福泉}}\\[0.5em]
-    \makebox[5em][s]{}:\underline{\makebox[15em][c]{\kaishu 林炜东、刘贤彬、刘明宇}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{课程教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{学院}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % 目录
-\tableofcontents
-\newpage
 
 \section{团队成员及分工}
 
@@ -100,11 +52,11 @@ LifeMaster软件开发项目团队由6名成员组成，每位成员都有明确
 承担数据库的设计、搭建与优化工作，涵盖数据存储结构规划、索引策略制定及范式化设计等核心环节，同时负责数据的增删改查等全生命周期操作功能开发；同步开展后端服务的持续性维护，包括业务逻辑迭代、接口性能调优及微服务架构的稳定性保障，针对高并发场景实施缓存策略与异步处理机制优化；主导产品全流程测试体系搭建，覆盖功能测试、性能测试、兼容性测试及安全测试，设计并执行边界值分析、异常场景模拟等测试用例；建立系统化debug机制，通过日志追踪、断点调试及链路分析定位数据交互异常、服务响应延迟等问题，完成代码漏洞修复与系统容错机制升级，确保数据库与后端服务的高可用性及数据一致性。 \\
 \hline
 
-马福泉 & \textbf{数据库开发 + 前后端衔接 + 功能迭代} \newline
+（已隐去） & \textbf{数据库开发 + 前后端衔接 + 功能迭代} \newline
 承担数据库的全周期开发工作，涵盖数据存储结构规划、索引策略制定及范式化设计等核心环节，同步实现数据存储结构的动态扩展与读写性能调优；负责后端、前端的衔接工作，实时更新迭代新增功能的API接口，协调解决跨端数据传输异常、接口兼容性适配等问题，通过封装服务层中间件提升前后端协作效率；主导产品功能的持续迭代优化，基于用户反馈与业务需求拆解迭代目标，完成从数据库结构变更到前后端接口联调的链路开发，同步进行迭代功能的灰度测试与性能压测，保障新功能上线的稳定性与用户体验一致性。 \\
 \hline
 
-刘昊 & \textbf{前端开发 + 接口衔接 + 前端功能debug} \newline
+（已隐去） & \textbf{前端开发 + 接口衔接 + 前端功能debug} \newline
 全面负责前端页面的架构设计与开发实现，涵盖响应式布局搭建、交互动效设计及组件化框架构建；主导前后端接口的全流程衔接工作，依据API接口规范完成数据请求封装与响应解析，协调处理接口参数校验、跨域资源访问等兼容性问题；聚焦前端功能的系统性debug，运用浏览器开发者工具定位组件渲染异常、事件绑定失效等运行时问题，针对表单验证错误、动画卡顿等功能性故障，通过断点调试与性能分析完成视图层逻辑修复，确保页面交互的流畅性与功能完整性。 \\
 \hline
 
@@ -131,8 +83,8 @@ LifeMaster软件开发项目团队由6名成员组成，每位成员都有明确
 在项目启动阶段，团队明确了整体架构和技术方案，并进行了初步的工作分配：
 
 \begin{itemize}
-    \item \textbf{前端开发}：彭怡萱、刘昊负责实现用户界面设计、交互效果以及与后端的数据交互展示等工作
-    \item \textbf{数据库开发}：马福泉、林炜东承担数据库的设计、搭建、数据存储结构规划以及数据的增删改查等操作功能开发
+    \item \textbf{前端开发}：彭怡萱、（已隐去）负责实现用户界面设计、交互效果以及与后端的数据交互展示等工作
+    \item \textbf{数据库开发}：（已隐去）、林炜东承担数据库的设计、搭建、数据存储结构规划以及数据的增删改查等操作功能开发
     \item \textbf{后端开发}：刘贤彬、刘明宇负责处理业务逻辑、数据处理、与数据库交互以及为前端提供数据接口等工作
 \end{itemize}
 
@@ -165,8 +117,8 @@ LifeMaster软件开发项目团队由6名成员组成，每位成员都有明确
 \subsubsection{成员贡献}
 
 \begin{itemize}
-    \item \textbf{前端团队}：彭怡萱、刘昊完成了手账、任务列表、记账功能的初步页面设计，包括页面布局、基本样式和部分交互效果，并开始对接后端数据接口。前后端API接口清单详见：\url{https://kdocs.cn/l/ce088HbETBdM}
-    \item \textbf{数据库团队}：马福泉、林炜东完成了相关数据表设计，搭建了数据库基础框架，进行了测试数据的插入和查询操作，确保了数据存储和读取的基本功能正常，并展示了ToDoList和生活记账的测试案例
+    \item \textbf{前端团队}：彭怡萱、（已隐去）完成了手账、任务列表、记账功能的初步页面设计，包括页面布局、基本样式和部分交互效果，并开始对接后端数据接口。前后端API接口清单详见：\url{https://kdocs.cn/l/ce088HbETBdM}
+    \item \textbf{数据库团队}：（已隐去）、林炜东完成了相关数据表设计，搭建了数据库基础框架，进行了测试数据的插入和查询操作，确保了数据存储和读取的基本功能正常，并展示了ToDoList和生活记账的测试案例
     \item \textbf{后端团队}：刘贤彬、刘明宇实现了部分业务逻辑处理，开发了部分数据接口并进行了初步自测，接口能够正常返回数据
     \item \textbf{问题排查}：全体成员共同排查了前端与后端在数据格式和接口参数传递上的不一致问题，以及数据库处理大量数据查询时效率较低的问题，并确定了相应的解决方案
 \end{itemize}
@@ -186,8 +138,8 @@ LifeMaster软件开发项目团队由6名成员组成，每位成员都有明确
 \subsubsection{成员贡献}
 
 \begin{itemize}
-    \item \textbf{前端团队}：彭怡萱、刘昊完成了与后端数据接口的对接，手账、任务列表、记账功能的页面能够正确展示和交互数据，并开始进行页面的优化、美化和debug，以提高用户体验
-    \item \textbf{数据库团队}：马福泉、林炜东完成了数据库的优化工作，添加索引和优化查询语句后，数据查询效率显著提升，同时对数据库进行了备份和安全设置，确保了数据的安全性和完整性
+    \item \textbf{前端团队}：彭怡萱、（已隐去）完成了与后端数据接口的对接，手账、任务列表、记账功能的页面能够正确展示和交互数据，并开始进行页面的优化、美化和debug，以提高用户体验
+    \item \textbf{数据库团队}：（已隐去）、林炜东完成了数据库的优化工作，添加索引和优化查询语句后，数据查询效率显著提升，同时对数据库进行了备份和安全设置，确保了数据的安全性和完整性
     \item \textbf{后端团队}：刘贤彬、刘明宇完成了手账、任务列表、记账功能的全部业务逻辑处理，对数据接口进行了全面测试，确保了接口的稳定性和可靠性，并开始整理和优化代码，提高代码的可读性和可维护性
     \item \textbf{性能优化}：全体成员共同排查了页面交互过程中出现的卡顿现象以及后端处理高并发请求时服务响应缓慢的问题，并确定了前端优化代码、后端采用缓存技术和异步处理等解决方案
 \end{itemize}
@@ -200,15 +152,15 @@ LifeMaster软件开发项目团队由6名成员组成，每位成员都有明确
 
 \begin{itemize}
     \item \textbf{系统集成}：全体成员共同进行本地项目整合，将前端、后端和数据库开发的功能模块进行整合，并进行全面测试
-    \item \textbf{云端部署}：林炜东、马福泉将软件部署到云端，进行安全测试，并修复存在的问题
+    \item \textbf{云端部署}：林炜东、（已隐去）将软件部署到云端，进行安全测试，并修复存在的问题
 \end{itemize}
 
 \subsubsection{成员贡献}
 
 \begin{itemize}
     \item \textbf{系统集成}：全员共同协作，将各自开发的功能模块进行整合，经过测试，手账、任务列表、记账功能能够正常运行，数据的存储、读取和交互均正常
-    \item \textbf{全面测试}：林炜东、马福泉、刘昊对整合后的系统进行了全面测试，包括功能测试、性能测试、兼容性测试等，发现并修复了"贴纸标签重复"、"文本框输入自动换行"、"登录没有居中"、提示语等小问题
-    \item \textbf{云端部署}：林炜东、马福泉完成MySQL数据库的云托管与读写分离配置，将项目成功部署到云端，最终成功将项目从开发环境平滑迁移至生产环境并稳定运行
+    \item \textbf{全面测试}：林炜东、（已隐去）、（已隐去）对整合后的系统进行了全面测试，包括功能测试、性能测试、兼容性测试等，发现并修复了"贴纸标签重复"、"文本框输入自动换行"、"登录没有居中"、提示语等小问题
+    \item \textbf{云端部署}：林炜东、（已隐去）完成MySQL数据库的云托管与读写分离配置，将项目成功部署到云端，最终成功将项目从开发环境平滑迁移至生产环境并稳定运行
     \item \textbf{文档完善}：刘贤彬完成全部类图的绘制与迭代；彭怡萱、刘明宇完成剩下的汇报与文档撰写工作
 \end{itemize}
 

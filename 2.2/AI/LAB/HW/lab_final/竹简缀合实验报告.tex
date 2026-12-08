@@ -1,90 +1,39 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
+\sysucseset{
+  college = {计算机学院},
+  projname = {人工智能课程期末作业},
+  title = {AI竹简缀合识别实验报告},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {人工智能},
+  adviser = {陈川},
+  startdate = {2025年7月3日},
+  enddate = {2025年7月6日},
+  labroom = {计算机学院}
+}
+
 \usepackage{subcaption}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{indentfirst}        % 首段缩进
-\setlength{\parindent}{2em}     % 缩进2字符
-\usepackage{zhnumber}           % 中文编号
-\usepackage[dvipsnames]{xcolor}
 \usepackage{array}              % 表格增强
 \usepackage{tabularx}           % 自适应表格
 
-\newcommand{\college}{中山大学计算机学院}
-\newcommand{\projname}{人工智能课程期末作业}
-\newcommand{\reporttitle}{AI竹简缀合识别实验报告}
-\newcommand{\stuno}{23336179}
-\newcommand{\authorname}{马福泉}
-\newcommand{\major}{人工智能}
-\newcommand{\adviser}{陈川}
-\newcommand{\startdate}{2025年7月3日}
-\newcommand{\labenddate}{2025年7月6日}
-\newcommand{\labroom}{计算机学院}
-
-\pagestyle{fancy} % 使用 fancyhdr 风格
-\fancyhf{}      % 清空默认的页眉页脚
-
 % 设置页眉
-\fancyhead[L]{\kaishu \projname}      % 左侧页眉显示项目名称
-\fancyhead[C]{\kaishu AI竹简缀合识别系统}    % 中间页眉显示报告标题
-\fancyhead[R]{\kaishu 实验报告} % 右侧页眉显示文档类型
 
 % 设置页脚
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页} % 中间页脚显示页码
 
 % 去除页眉页脚与正文之间的分隔线
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
+
 % 封面
-\begin{titlepage}
-    \centering
-    
 
-    \includegraphics[width=12cm]{img/SYSULogo.png}
-
-    \vspace{1em}
-    {\Large \college \par}
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    
-
-      {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{实验名称}:\underline{\makebox[15em][c]{\kaishu AI竹简缀合识别系统}}\\[1em]
-    \makebox[5em][s]{学生姓名}:\underline{\makebox[15em][c]{\kaishu \authorname}}\\[1em]
-    \makebox[5em][s]{学号}:\underline{\makebox[15em][c]{\kaishu \stuno}}\\[1em]
-    \makebox[5em][s]{课程}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{课程教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{学院}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % 目录
-\tableofcontents
-\newpage
 
 \section{实验要求}
 
@@ -660,8 +609,6 @@ F1分数 & 0.869 \\
     \caption{训练准确率曲线}
     \label{fig:train_accuracy}
 \end{subfigure}
-
-\vspace{0.5cm}
 
 \begin{subfigure}{0.48\textwidth}
     \centering

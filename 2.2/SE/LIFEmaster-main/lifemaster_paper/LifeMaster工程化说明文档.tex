@@ -1,76 +1,33 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{indentfirst}        % 首段缩进
-\setlength{\parindent}{2em}     % 缩进2字符
+\sysucseset{
+  college = {计算机学院},
+  projname = {软件工程课程项目},
+  title = {LifeMaster工程化说明文档},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {软件工程},
+  adviser = {郑贵锋},
+  startdate = {2025年3月1日},
+  enddate = {2025年7月6日},
+  labroom = {计算机学院}
+}
+
 \usepackage{array}
 \usepackage{colortbl}
 \usepackage{tabularx}
-\usepackage{multirow}
-
-\newcommand{\college}{中山大学计算机学院}
-\newcommand{\projname}{软件工程课程项目}
-\newcommand{\reporttitle}{LifeMaster工程化说明文档}
-\newcommand{\authorname}{刘昊、彭怡萱、马福泉、林炜东、刘贤彬、刘明宇}
-\newcommand{\major}{软件工程}
-\newcommand{\adviser}{郑贵锋}
-\newcommand{\startdate}{2025年3月1日}
-\newcommand{\labenddate}{2025年7月6日}
-\newcommand{\labroom}{计算机学院}
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\kaishu \projname}
-\fancyhead[C]{\kaishu \reporttitle}
-\fancyhead[R]{\kaishu 项目团队}
-\fancyfoot[C]{第 \thepage 页，共 \pageref{LastPage} 页}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
+
 % 封面
-\begin{titlepage}
-    \centering
-    
-    \includegraphics[width=12cm]{img/SYSULogo.png}
 
-    \vspace{1em}
-    {\Large \college \par}
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-
-    {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par}
-    \vspace*{\fill}
-
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{项目名称}:\underline{\makebox[15em][c]{\kaishu LifeMaster}}\\[1em]
-    \makebox[5em][s]{组员姓名}:\underline{\makebox[15em][c]{\kaishu 刘昊、彭怡萱、马福泉}}\\[0.5em]
-    \makebox[5em][s]{}:\underline{\makebox[15em][c]{\kaishu 林炜东、刘贤彬、刘明宇}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{课程教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{起始日期}:\underline{\makebox[15em][c]{\kaishu \startdate}}\\[1em]
-    \makebox[5em][s]{结束日期}:\underline{\makebox[15em][c]{\kaishu \labenddate}}\\[1em]
-    \makebox[5em][s]{学院}:\underline{\makebox[15em][c]{\kaishu \labroom}}
-    }
-    \end{center}
-
-    \vspace*{\fill}
-\end{titlepage}
 
 % 目录
-\tableofcontents
-\newpage
 
 \section{工程化概述}
 
@@ -500,4 +457,5 @@ LifeMaster项目通过实施全面的工程化措施，成功建立了从需求�
 通过LifeMaster项目的工程化实践，我们不仅成功交付了一个高质量的软件产品，更重要的是建立了可复用的工程化能力和经验，为未来的软件开发项目奠定了坚实的基础。
 
 \label{LastPage}
+
 \end{document}

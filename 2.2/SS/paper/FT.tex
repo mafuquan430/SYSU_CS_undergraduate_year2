@@ -1,45 +1,23 @@
-\documentclass[a4paper]{article}
+\documentclass{sysucseexp}
 
-\usepackage[UTF8]{ctex}
-\usepackage[a4paper,margin=1in]{geometry}
-\usepackage{amsmath} % 确保包含amsmath宏包以支持数学公式
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{listings}
-\usepackage{longtable}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{color}
-\usepackage{indentfirst}        % 首段缩进
-\setlength{\parindent}{2em}     % 缩进2字符
-\usepackage{zhnumber}           % 中文编号
-\usepackage[dvipsnames]{xcolor}
+\sysucseset{
+  college = {计算机学院},
+  projname = {信号与系统实验},
+  title = {傅里叶变换分类及STFT在语音信号处理中的应用},
+  stuno = {2023XXXXXX},
+  author = {（已隐去）},
+  major = {计算机科学与技术},
+  adviser = {赖剑煌}
+}
 
 %\newcommand{\college}{中山大学计算机学院}
-\newcommand{\projname}{信号与系统实验}
 \newcommand{\reporttitle}{傅里叶变换分类及STFT在语音信号处理中的应用} % 更新报告标题
-\newcommand{\stuno}{23336179}
-\newcommand{\authorname}{马福泉}
-\newcommand{\major}{计算机科学与技术}
-\newcommand{\adviser}{赖剑煌}
-\newcommand{\labdate}{2025年5月}
-
-\pagestyle{fancy} % 使用 fancyhdr 风格
-\fancyhf{}      % 清空默认的页眉页脚
 
 % 设置页眉
-\fancyhead[L]{\kaishu \projname}      % 左侧页眉显示项目名称
-\fancyhead[C]{\kaishu \reporttitle}    % 中间页眉显示报告标题 (自动使用更新后的标题)
-\fancyhead[R]{\kaishu \authorname} % 右侧页眉显示作者姓名
 
 % 设置页脚
-\fancyfoot[C]{第 \thepage 页，共 8页} % 更新页脚以使用lastpage宏包
 
 % 去除页眉页脚与正文之间的分隔线
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
 
 % 设置文档背景颜色
 \definecolor{mybgcolor}{RGB}{0, 0, 0} % 定义背景颜色
@@ -75,28 +53,13 @@
 
 \begin{document}
 
+\makecover
+\tableofcontents
+\cleardoublepage
+\pagestyle{main}
+
 % 封面
-\begin{titlepage}
-    \centering
-    \includegraphics[width=10cm]{img/SYSULogo.png}
-    \vspace{1em}
-    %{\Large \college \par}
-    \vspace{1em}
-    {\Large \kaishu \projname \par}
-    \vspace{3em}
-    {\fontsize{40pt}{42pt}\kaishu \selectfont \boldmath \reporttitle\par} % 封面标题也会自动更新
-    \vspace*{\fill}
-    \begin{center}
-    {\Large
-    \makebox[5em][s]{学号}:\underline{\makebox[15em][c]{\kaishu \stuno}}\\[1em]
-    \makebox[5em][s]{姓名}:\underline{\makebox[15em][c]{\kaishu \authorname}}\\[1em]
-    \makebox[5em][s]{专业}:\underline{\makebox[15em][c]{\kaishu \major}}\\[1em]
-    \makebox[5em][s]{任课教师}:\underline{\makebox[15em][c]{\kaishu \adviser}}\\[1em]
-    \makebox[5em][s]{日期}:\underline{\makebox[15em][c]{\kaishu \labdate}}\\[1em]
-    }
-    \end{center}
-    \vspace*{\fill}
-\end{titlepage}
+
 
 \begin{abstract}
 傅里叶变换作为信号处理领域的一项关键技术，广泛应用于各种信号分析和处理任务中。本文首先详细阐述了连续傅里叶变换（CFT）、离散傅里叶变换（DFT）、快速傅里叶变换（FFT）和短时傅里叶变换（STFT）的定义、特点及其相互关系。随后，本文深入探讨了STFT在语音信号处理中的具体应用，特别是其在商业语音识别系统中的作用，并以市场上现有的语音识别产品为例进行分析。
